@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Resources · Asset Bridge Management</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+.wrap{width:min(1280px,calc(100% - 64px));margin-left:auto;margin-right:auto}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.so{font-family:Sora,'DM Sans',sans-serif}
+.fade{animation:fd 1s ease both}@keyframes fd{from{opacity:0}to{opacity:1}}
+.kb{animation:kb 9s ease-out both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.up{animation:up .7s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.prog{animation:prog 7s linear both}@keyframes prog{from{width:0}to{width:100%}}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.word>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.75,.2,1) both}@keyframes rise{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+@keyframes rvup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes rvl{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}@keyframes rvr{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes rvs{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}@keyframes clipin{from{clip-path:inset(18% 18% 18% 18% round 34px)}to{clip-path:inset(0 0 0 0 round 34px)}}
+@supports (animation-timeline: view()){.rv{animation:rvup linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rvl{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rvr{animation:rvr linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rvs{animation:rvs linear both;animation-timeline:view();animation-range:entry 0% entry 55%}.clip{animation:clipin linear both;animation-timeline:view();animation-range:entry 0% cover 35%}.d1{animation-range:entry 8% entry 68%}.d2{animation-range:entry 16% entry 76%}.d3{animation-range:entry 24% entry 84%}}
+.marq{animation:marq 38s linear infinite}.marq:hover{animation-play-state:paused}.revA{animation-duration:70s}.revB{animation-duration:80s;animation-direction:reverse}.revrow:hover .marq{animation-play-state:paused}.rcard{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.rcard:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 50px rgba(2,40,28,.16) !important}@keyframes marq{to{transform:translateX(-50%)}}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%);transition:transform .9s ease}.shine:hover::after{transform:translateX(120%)}
+.wa{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.wa:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 16px 34px rgba(37,211,102,.45)}.wa .pulse{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2.4s ease-out infinite}@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.walbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .5s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .5s}.wa:hover .walbl{max-width:240px;opacity:1;margin-left:10px}
+.ease{transition:all .7s cubic-bezier(.65,0,.35,1)}
+.lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(2,40,28,.25)}
+.zoom img{transition:transform .8s ease}.zoom:hover img{transform:scale(1.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#024C35;color:#FFFFFF;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:background .3s}.btn:hover{background:#0A6B4C}
+.btns{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#E9DCC4;color:#02291D;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:background .3s}.btns:hover{background:#FFFFFF}
+.ghost{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.6);color:#FFFFFF;padding:13px 24px;border-radius:999px;font-size:14px;transition:background .3s,color .3s}.ghost:hover{background:#FFFFFF;color:#02291D}
+.ar{display:inline-block;transition:transform .35s cubic-bezier(.65,0,.35,1)}.btn:hover .ar,.btns:hover .ar,.lnk:hover .ar{transform:translateX(5px)}
+.round{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#FFFFFF;cursor:pointer;font-size:20px;transition:background .3s,color .3s}.round:hover{background:#FFFFFF;color:#02291D}
+.navl a{transition:color .3s;color:#FFFFFF}.navl a:hover{color:#E9DCC4}
+.navd a{transition:color .3s;color:#13201A}.navd a:hover{color:#024C35}
+.soc{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}.soc:hover{background:#E9DCC4;border-color:#E9DCC4}.soc:hover svg{stroke:#02291D}
+.mb,.mline{display:none}
+@media (max-width:1100px){.dk{display:none !important}.mb{display:inline-flex}.h1{font-size:76px !important}.devs{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.calc,.guide,.team,.faq{grid-template-columns:1fr !important;gap:40px !important}.cities{height:auto !important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.cities>a{flex:0 0 44% !important;margin-top:0 !important;scroll-snap-align:start}.cities .im{height:380px !important}.mline{display:block}.dline{display:none !important}.steps{flex-wrap:wrap}.sec{padding-top:100px !important}.foot{grid-template-columns:1fr 1fr !important}}
+@media (max-width:680px){.rcard{flex-basis:300px !important;padding:24px !important}.wrap{width:calc(100% - 40px)}.hide-m{display:none !important}.hero{height:720px !important}.h1{font-size:46px !important}.tag{top:190px !important}.bar{left:20px !important;right:20px !important;transform:none !important;bottom:110px !important;flex-wrap:wrap;gap:14px 24px !important;padding:18px 20px !important;border-radius:26px !important;white-space:normal !important}.bar a{width:100%}.round{display:none}.h2{font-size:34px !important}.quote{font-size:24px !important}.devs{grid-template-columns:1fr !important}.devs a{height:360px !important}.cities>a{flex:0 0 80% !important}.cities .im{height:340px !important}.hd{flex-direction:column;align-items:flex-start !important;gap:14px}.card{padding:30px 24px !important}.teamgrid{grid-template-columns:1fr 1fr !important}.foot{grid-template-columns:1fr !important}.footbar{flex-direction:column;gap:14px}.sec{padding-top:80px !important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade,.kb,.up,.prog,.rv,.rvl,.rvr,.rvs,.clip,.ease,.marq,.word>span,.wa .pulse{animation:none !important;transition:none !important}}
+
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #DCCFB7;background:#FFFFFF;color:#13201A;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap}.chip:hover{border-color:#024C35}.chip.on{background:#024C35;border-color:#024C35;color:#FFFFFF}
+.chipd{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.3);background:transparent;color:#FFFFFF;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap}.chipd:hover{border-color:#E9DCC4}.chipd.on{background:#E9DCC4;border-color:#E9DCC4;color:#02291D}
+.inp{width:100%;box-sizing:border-box;border:1px solid #DCCFB7;background:#FFFFFF;border-radius:16px;padding:15px 18px;font-size:15px;color:#13201A;font-family:inherit;outline:none;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}.inp:focus{border-color:#024C35;box-shadow:0 0 0 4px rgba(2,76,53,.1)}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,#024C35 50%),linear-gradient(135deg,#024C35 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.lbl{display:block;font-size:13px;font-weight:600;color:#3E4A44;margin-bottom:7px}
+.navd a.act{color:#024C35}.navd a.act::after{content:"";display:block;height:2px;background:#024C35;border-radius:2px;margin-top:4px}
+.crumb a{color:inherit;opacity:.75;transition:opacity .3s}.crumb a:hover{opacity:1}
+.tick{width:22px;height:22px;border-radius:50%;background:#024C35;color:#FFFFFF;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.phero{padding-top:96px}
+.cnt{font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr;gap:40px}.consult{grid-template-columns:1fr !important}.ptitle{font-size:64px !important}}
+@media (max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}.ptitle{font-size:42px !important}.pad-m{padding:30px 22px !important}.chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.frow{grid-template-columns:1fr !important}}
+.fw{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.fc{animation:rflt 6s ease-in-out infinite}.fc2{animation-delay:-1.5s}.fc3{animation-delay:-3s}.fc4{animation-delay:-4.5s}
+@keyframes rflt{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.fw1{transform:translate(-150px,30px) rotate(-14deg)}.fw2{transform:translate(-50px,-10px) rotate(-5deg)}.fw3{transform:translate(50px,-10px) rotate(5deg)}.fw4{transform:translate(150px,30px) rotate(14deg)}
+.fan:hover .fw1{transform:translate(-210px,40px) rotate(-18deg)}.fan:hover .fw2{transform:translate(-72px,-20px) rotate(-7deg)}.fan:hover .fw3{transform:translate(72px,-20px) rotate(7deg)}.fan:hover .fw4{transform:translate(210px,40px) rotate(18deg)}
+.doc{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.doc:hover{transform:translateY(-10px);box-shadow:0 28px 56px rgba(2,40,28,.16)}
+.doc .pg{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.doc:hover .pg{transform:rotate(-8deg) translate(6px,-6px) scale(1.06)}.doc:hover .ar{transform:translateX(5px)}
+.pm{width:36px;height:36px;border-radius:50%;border:1px solid #DCCFB7;background:#FFFFFF;color:#024C35;font-size:18px;cursor:pointer;transition:all .25s;flex-shrink:0}.pm:hover{background:#024C35;color:#FFFFFF;border-color:#024C35}
+.cbox{display:inline-flex;align-items:center;gap:4px;border:1px solid #DCCFB7;border-radius:12px;padding:0 10px;height:40px;background:#FFFFFF;transition:border-color .3s}.cbox:focus-within{border-color:#024C35;box-shadow:0 0 0 4px rgba(2,76,53,.1)}
+.cin{width:84px;border:0;outline:none;font-size:15px;font-weight:600;color:#13201A;background:transparent;text-align:right;font-family:inherit;-moz-appearance:textfield}.cin::-webkit-outer-spin-button,.cin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media (max-width:1100px){.calcg{grid-template-columns:1fr !important}.csticky{position:relative !important;top:0 !important}.fan{height:400px !important}}
+@media (max-width:680px){.rhero{padding:40px 0 60px !important;border-radius:0 0 32px 32px !important}.fan{height:320px !important;transform:scale(.72);margin:-30px 0}.crow{flex-direction:column;align-items:flex-start !important;gap:10px !important}.brow{grid-template-columns:minmax(0,1fr) 90px !important;gap:6px 12px !important}.brow .bbar{grid-column:1 / -1;grid-row:2}.brow>span:nth-child(3){display:none}.csticky{padding:28px 22px !important}.csticky .so{font-size:60px !important}.doc{min-height:0 !important}}
+@media (prefers-reduced-motion:reduce){.fc{animation:none !important}.fw,.doc,.doc .pg{transition:none !important}}
+</style>
+<script src="../assets/theme.js" defer></script>
+<script src="../assets/page.js" defer></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #13201A; background: #FFFFFF; font-size: 16px; overflow-x: clip">
+<header style="position: fixed; left: 0; right: 0; top: 0; z-index: 60; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: {{hdShadow}}; transition: box-shadow .4s">
+<div class="wrap" style="height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="final-homepage.html" aria-label="Asset Bridge Management home"><img src="../assets/logo.png" alt="Asset Bridge Management" style="height: 66px; width: auto; display: block"></a>
+<nav class="navd dk" style="display: flex; gap: 34px; font-size: 15px; font-weight: 500"><a href="final-developments.html">Developments</a><a href="final-locations.html">Locations</a><a href="final-resources.html" class="act">Resources</a><a href="final-about.html">About Us</a><a href="final-blog.html">Blog</a></nav>
+<div style="display: flex; align-items: center; gap: 12px"><a class="btn hide-m" href="final-contact.html" style="padding: 12px 22px">Book Free Consultation</a><button class="mb" onClick="{{openMenu}}" aria-label="Open menu" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #D8CDB8; background: #FFFFFF; cursor: pointer; align-items: center; justify-content: center"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#13201A" stroke-width="1.6"/></svg></button></div>
+</div>
+</header>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="position: fixed; inset: 0; z-index: 90; background: #02291D; color: #FFFFFF; display: flex; flex-direction: column; padding: 22px 24px 32px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center"><img src="../assets/logo-light.png" alt="Asset Bridge Management" style="height: 58px; width: auto"><button onClick="{{closeMenu}}" aria-label="Close menu" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #FFFFFF; cursor: pointer; font-size: 22px">×</button></div>
+<nav style="display: flex; flex-direction: column; gap: 4px; margin-top: 44px; font-size: 32px" class="pf"><a class="up" href="final-homepage.html" style="padding: 8px 0">Home</a><a class="up" href="final-developments.html" style="padding: 8px 0; animation-delay: 0.00s">Developments</a><a class="up" href="final-locations.html" style="padding: 8px 0; animation-delay: 0.05s">Locations</a><a class="up" href="final-resources.html" style="padding: 8px 0; animation-delay: 0.10s">Resources</a><a class="up" href="final-about.html" style="padding: 8px 0; animation-delay: 0.15s">About Us</a><a class="up" href="final-blog.html" style="padding: 8px 0; animation-delay: 0.20s">Blog</a></nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><a class="btns" href="final-contact.html">Book a consultation</a><a class="ghost" href="tel:+441133502822" style="padding: 16px 28px; font-size: 15px">Call 0113 350 2822</a></div>
+</div>
+</sc-if>
+
+<section class="phero" style="position: relative">
+<div class="rhero" style="background: #F3EADB; border-radius: 0 0 48px 48px; padding: 70px 0 90px; overflow: hidden; position: relative">
+<div aria-hidden="true" style="position: absolute; right: -180px; top: -120px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(2,76,53,.12), rgba(2,76,53,0) 70%)"></div>
+<div class="wrap split" style="position: relative; gap: 60px">
+<div>
+<div class="crumb up" style="font-size: 14px; color: #024C35"><a href="final-homepage.html">Home</a> <span style="opacity: .5; margin: 0 8px">/</span> Resources</div>
+<div class="up" style="animation-delay: .1s; display: inline-block; margin-top: 26px; font-size: 14px; border: 1px solid #024C35; color: #024C35; padding: 8px 18px; border-radius: 999px; font-weight: 600">Investor library</div>
+<h1 class="so ptitle" aria-label="Guides and tools for serious investors" style="font-size: 80px; font-weight: 200; line-height: 1.05; letter-spacing: -.03em; margin: 24px 0 0; color: #02291D"><sc-for list="{{heroWords}}" as="w" hint-placeholder-count="6"><span class="word" aria-hidden="true"><span style="animation-delay: {{w.d}}">{{w.t}}</span></span> </sc-for></h1>
+<p class="up" style="animation-delay: .55s; font-size: 18px; line-height: 1.7; color: #3E4A44; margin: 22px 0 0; max-width: 540px">Download research packs and use our investment calculator. Produced by the same research team that screens the opportunities we present.</p>
+<div class="up" style="animation-delay: .7s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px"><a class="btn" href="#library">Unlock the library <span class="ar">→</span></a><a class="btn" href="#calculator" style="background: transparent; color: #024C35; border: 1px solid #024C35">Open the calculator</a></div>
+</div>
+<div class="fan up" style="animation-delay: .35s; position: relative; height: 460px" aria-hidden="true">
+<sc-for list="{{fan}}" as="f" hint-placeholder-count="4">
+<div class="fw {{f.fw}}" style="position: absolute; left: 50%; top: 50%; width: 260px; height: 340px; margin: -170px 0 0 -130px">
+<div class="fc {{f.fc}}" style="width: 100%; height: 100%; box-sizing: border-box; border-radius: 24px; background: {{f.bg}}; color: {{f.fg}}; padding: 26px; display: flex; flex-direction: column; box-shadow: 0 26px 60px rgba(2,40,28,.18)">
+<span style="font-size: 12px; font-weight: 700; opacity: .75">{{f.fmt}}</span>
+<span class="pf" style="font-size: 24px; line-height: 1.2; margin-top: 14px">{{f.t}}</span>
+<span style="display: grid; gap: 8px; margin-top: auto"><span style="height: 6px; border-radius: 4px; background: currentColor; opacity: .16"></span><span style="height: 6px; width: 80%; border-radius: 4px; background: currentColor; opacity: .16"></span><span style="height: 6px; width: 60%; border-radius: 4px; background: currentColor; opacity: .16"></span></span>
+<img src="{{f.logo}}" alt="" style="height: 30px; width: auto; align-self: flex-start; margin-top: 20px">
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top: 120px">
+<div class="hd rv" style="display: flex; justify-content: space-between; align-items: end; gap: 40px">
+<div><div style="font-size: 14px; color: #024C35; font-weight: 600">What you will receive</div><h2 class="pf h2" style="font-size: 52px; line-height: 1.08; margin: 12px 0 0">Four essential investor documents</h2></div>
+<p style="font-size: 16px; line-height: 1.7; color: #5B6660; margin: 0; max-width: 460px">Written for investors, not for marketing. No sponsored content, no borrowed forecasts, and no obligation to invest.</p>
+</div>
+<div class="g4" style="margin-top: 46px">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="4">
+<a class="doc rvs {{d.dl}}" href="#library" style="display: flex; flex-direction: column; background: {{d.bg}}; color: {{d.fg}}; border-radius: 30px; padding: 30px 28px 28px; min-height: 440px; box-sizing: border-box; border: 1px solid #EDE4D3; position: relative; overflow: hidden">
+<span class="pg" style="display: block; width: 92px; height: 118px; border-radius: 10px 26px 10px 10px; background: {{d.pgBg}}; position: relative; box-shadow: 0 14px 30px rgba(2,40,28,.14)"><span style="position: absolute; right: 0; top: 0; width: 26px; height: 26px; border-radius: 0 0 0 10px; background: {{d.pgFold}}"></span><span style="position: absolute; left: 14px; right: 18px; top: 40px; display: grid; gap: 7px"><span style="height: 5px; border-radius: 3px; background: {{d.pgLine}}"></span><span style="height: 5px; border-radius: 3px; background: {{d.pgLine}}; width: 75%"></span><span style="height: 5px; border-radius: 3px; background: {{d.pgLine}}; width: 55%"></span></span><span style="position: absolute; left: 14px; bottom: 12px; font-size: 11px; font-weight: 700; color: {{d.pgTxt}}">{{d.ext}}</span></span>
+<span style="display: inline-block; align-self: flex-start; margin-top: 28px; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: {{d.chipBg}}; color: {{d.chipFg}}">{{d.fmt}}</span>
+<span class="pf" style="font-size: 25px; line-height: 1.2; margin-top: 14px">{{d.t}}</span>
+<span style="font-size: 14px; line-height: 1.65; margin-top: 12px; opacity: .82">{{d.txt}}</span>
+<span class="lnk" style="margin-top: auto; padding-top: 22px; font-weight: 600; font-size: 15px">Get instant access <span class="ar">→</span></span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap sec" id="library" style="padding-top: 110px; scroll-margin-top: 110px">
+<div class="card rvs split pad-m" style="background: #02291D; color: #FFFFFF; border-radius: 40px; padding: 60px 64px; gap: 56px">
+<div>
+<div style="font-size: 14px; color: #E9DCC4; font-weight: 600">Instant access</div>
+<h2 class="pf h2" style="font-size: 50px; line-height: 1.08; margin: 12px 0 0">Unlock the full library</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #C9D8CF; margin: 18px 0 0; max-width: 480px">One form, permanent access. We will never share your details and you can unsubscribe at any time.</p>
+<div style="display: grid; gap: 12px; margin-top: 26px; font-size: 15px; font-weight: 600">
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="4"><span style="display: flex; gap: 12px; align-items: center"><span style="width: 22px; height: 22px; border-radius: 50%; background: #E9DCC4; color: #02291D; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0">✓</span>{{d.t}}</span></sc-for>
+</div>
+</div>
+<div style="background: #FFFFFF; color: #13201A; border-radius: 30px; padding: 36px 38px" class="pad-m">
+<sc-if value="{{libSent}}" hint-placeholder-val="{{ false }}"><div class="up" style="text-align: center; padding: 50px 10px"><div style="width: 64px; height: 64px; border-radius: 50%; background: #024C35; color: #FFFFFF; font-size: 28px; display: inline-flex; align-items: center; justify-content: center">✓</div><div class="pf" style="font-size: 30px; margin-top: 20px">You're in</div><p style="font-size: 16px; line-height: 1.7; color: #3E4A44; margin: 10px 0 0">Your download links are on their way to your inbox.</p></div></sc-if>
+<sc-if value="{{libOpen}}" hint-placeholder-val="{{ true }}"><form style="display: grid; gap: 14px">
+<label><span class="lbl">Full name</span><input class="inp" type="text" autocomplete="name"></label>
+<div class="frow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><label><span class="lbl">Email address</span><input class="inp" type="email" autocomplete="email"></label><label><span class="lbl">Phone number</span><input class="inp" type="tel" autocomplete="tel"></label></div>
+<label><span class="lbl">Preferred location</span><select class="inp"><option>Please select</option><option>London</option><option>Manchester</option><option>Birmingham</option><option>Liverpool</option><option>Leeds</option><option>Bradford</option><option>Sheffield</option><option>Dubai</option><option>Abu Dhabi</option><option>UK — no preference</option><option>UAE — no preference</option><option>No preference</option></select></label>
+<button type="button" class="btn" onClick="{{sendLib}}" style="border: 0; cursor: pointer; width: 100%; margin-top: 4px">Get Instant Access <span class="ar">→</span></button>
+<p style="margin: 0; font-size: 12px; color: #5B6660; text-align: center">Your details are handled confidentially and never shared with third parties.</p>
+</form></sc-if>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" id="calculator" style="padding-top: 130px; scroll-margin-top: 110px">
+<div class="hd rv" style="display: flex; justify-content: space-between; align-items: end; gap: 30px">
+<div><div style="font-size: 14px; color: #024C35; font-weight: 600">Free tool</div><h2 class="pf h2" style="font-size: 52px; line-height: 1.08; margin: 12px 0 0">Property Investment Calculator</h2><p style="font-size: 17px; line-height: 1.7; color: #5B6660; margin: 14px 0 0; max-width: 640px">Tap a section to open it. Type a figure, drag a slider or tap + and −. Net income, net yield and the return on your cash update as you go. The figures shown are an example.</p></div>
+<button class="chip" onClick="{{reset}}">↺ Reset to example</button>
+</div>
+
+<div class="calcg" style="display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px; margin-top: 40px; align-items: start">
+<div style="display: grid; gap: 12px">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
+<div style="border: 1px solid {{s.bd}}; border-radius: 26px; background: #FFFFFF; overflow: hidden; transition: border-color .3s">
+<button onClick="{{s.toggle}}" aria-expanded="{{s.exp}}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 26px; border: 0; background: {{s.hbg}}; cursor: pointer; text-align: left; color: #13201A; transition: background .3s">
+<span class="pf" style="font-size: 23px">{{s.t}}</span>
+<span style="display: inline-flex; align-items: center; gap: 14px"><span class="cnt" style="font-size: 15px; font-weight: 700; color: #024C35">{{s.sum}}</span><span style="width: 32px; height: 32px; border-radius: 50%; background: {{s.sbg}}; color: {{s.sfg}}; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; transition: all .3s">{{s.sign}}</span></span>
+</button>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}"><div class="up" style="padding: 6px 26px 24px">
+<sc-for list="{{s.toggles}}" as="g" hint-placeholder-count="2"><button class="{{g.cls}}" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}" style="margin: 10px 8px 6px 0">{{g.t}}</button></sc-for>
+<sc-for list="{{s.fields}}" as="f" hint-placeholder-count="3">
+<div style="padding: 16px 0; border-top: 1px solid #F0E8DA">
+<div class="crow" style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<span style="min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{f.label}}</span><span style="display: block; font-size: 13px; color: #5B6660; margin-top: 2px">{{f.hint}}</span></span>
+<span style="display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0">
+<button class="pm" onClick="{{f.dec}}" aria-label="Decrease {{f.label}}">−</button>
+<label class="cbox"><span style="color: #5B6660; font-size: 14px">{{f.pre}}</span><input class="cin cnt" type="number" inputmode="decimal" value="{{f.val}}" min="{{f.min}}" max="{{f.max}}" step="{{f.step}}" onInput="{{f.set}}" onChange="{{f.set}}" aria-label="{{f.label}}"><span style="color: #5B6660; font-size: 14px">{{f.suf}}</span></label>
+<button class="pm" onClick="{{f.inc}}" aria-label="Increase {{f.label}}">+</button>
+</span>
+</div>
+<sc-if value="{{f.slider}}" hint-placeholder-val="{{ false }}"><input type="range" min="{{f.min}}" max="{{f.max}}" step="{{f.step}}" value="{{f.val}}" onInput="{{f.set}}" onChange="{{f.set}}" aria-label="{{f.label}} slider" style="width: 100%; margin-top: 12px; accent-color: #024C35"><div style="display: flex; justify-content: space-between; font-size: 12px; color: #8A938E"><span>{{f.minL}}</span><span>{{f.note}}</span><span>{{f.maxL}}</span></div></sc-if>
+<sc-for list="{{f.quick}}" as="q" hint-placeholder-count="5"><button class="{{q.cls}}" onClick="{{q.pick}}" style="margin: 12px 6px 0 0; padding: 8px 14px; font-size: 13px">{{q.t}}</button></sc-for>
+</div>
+</sc-for>
+</div></sc-if>
+</div>
+</sc-for>
+</div>
+
+<div class="csticky" style="position: sticky; top: 120px; background: #02291D; color: #FFFFFF; border-radius: 34px; padding: 34px 34px 30px">
+<div style="font-size: 14px; color: #E9DCC4; font-weight: 600">Net yield</div>
+<div class="so cnt" style="font-size: 76px; font-weight: 200; line-height: 1; margin-top: 8px">{{out.netYield}}</div>
+<div style="font-size: 14px; color: #A9BFB3; margin-top: 8px">{{out.netYieldNote}}</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><div style="background: rgba(255,255,255,.07); border-radius: 18px; padding: 16px 16px 14px"><div style="font-size: 12px; color: #A9BFB3">{{k.k}}</div><div class="pf cnt" style="font-size: 26px; margin-top: 4px; color: {{k.c}}">{{k.v}}</div><div style="font-size: 12px; color: #A9BFB3; margin-top: 2px">{{k.n}}</div></div></sc-for>
+</div>
+<a class="btns" href="#consult" style="width: 100%; box-sizing: border-box; margin-top: 22px">Talk through these numbers <span class="ar">→</span></a>
+</div>
+</div>
+
+<div class="card rv pad-m" style="margin-top: 28px; background: #F3EADB; border-radius: 34px; padding: 40px 44px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap">
+<div class="chips" style="display: flex; gap: 8px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}">{{t.t}}</button></sc-for></div>
+<span style="font-size: 13px; color: #5B6660">{{tabNote}}</span>
+</div>
+<sc-if value="{{tabRent}}" hint-placeholder-val="{{ true }}"><div class="up" style="margin-top: 22px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<div class="brow" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) 70px 100px; gap: 18px; align-items: center; padding: 11px 0; border-top: 1px solid {{r.line}}">
+<span style="font-size: 15px; font-weight: {{r.fw}}">{{r.t}}</span>
+<span class="bbar" style="display: block; height: 10px; background: rgba(2,40,28,.07); border-radius: 999px; overflow: hidden"><span class="ease" style="display: block; height: 100%; width: {{r.w}}; background: {{r.c}}; border-radius: 999px"></span></span>
+<span class="cnt" style="font-size: 14px; color: #5B6660; text-align: right">{{r.pct}}</span>
+<span class="cnt" style="font-size: 15px; font-weight: {{r.fw}}; text-align: right; color: {{r.vc}}">{{r.v}}</span>
+</div>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{tabSale}}" hint-placeholder-val="{{ false }}"><div class="up g4" style="margin-top: 26px; gap: 14px">
+<sc-for list="{{sale}}" as="k" hint-placeholder-count="4"><div style="background: #FFFFFF; border-radius: 22px; padding: 24px 22px"><div style="font-size: 13px; color: #5B6660">{{k.k}}</div><div class="pf cnt" style="font-size: 32px; color: #024C35; margin-top: 6px">{{k.v}}</div><div style="font-size: 13px; color: #5B6660; margin-top: 4px">{{k.n}}</div></div></sc-for>
+</div></sc-if>
+<p style="font-size: 12px; line-height: 1.6; color: #5B6660; margin: 24px 0 0">Estimates only. Figures are before income tax, capital gains tax and Section 24 restrictions on mortgage interest relief. Capital and rental growth are assumptions, not guarantees. This calculator is not financial advice.</p>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top: 120px">
+<div class="split" style="align-items: start; gap: 70px">
+<div class="rvl"><div style="font-size: 14px; color: #024C35; font-weight: 600">Glossary</div><h2 class="pf h2" style="font-size: 48px; line-height: 1.1; margin: 12px 0 0">The numbers, in plain English</h2><p style="font-size: 17px; line-height: 1.7; color: #5B6660; margin: 18px 0 0">Never make a decision on a gross figure. Ask for the full cost schedule, model a realistic void allowance, and stress-test the numbers against a higher interest rate than the one you are being quoted.</p></div>
+<div>
+<sc-for list="{{gloss}}" as="g" hint-placeholder-count="4">
+<div style="border-bottom: 1px solid #E4DACB">
+<button onClick="{{g.pick}}" aria-expanded="{{g.exp}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; border: 0; background: transparent; cursor: pointer; text-align: left; color: #13201A"><span class="pf" style="font-size: 23px">{{g.t}}</span><span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: {{g.bg}}; color: {{g.fg}}; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all .3s">{{g.sign}}</span></button>
+<sc-if value="{{g.on}}" hint-placeholder-val="{{ false }}"><p class="up" style="margin: 0; padding: 0 56px 22px 0; font-size: 16px; line-height: 1.7; color: #3E4A44">{{g.d}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top: 130px" id="consult">
+<div class="card rvs consult" style="background: #F3EADB; border-radius: 40px; padding: 60px 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center">
+<div>
+<div style="font-size: 14px; color: #024C35; font-weight: 600">Talk through these numbers</div>
+<h2 class="pf h2" style="font-size: 50px; line-height: 1.08; margin: 12px 0 0">Your Property Journey Starts Here</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #3E4A44; margin: 18px 0 0; max-width: 520px">Whether you're investing for the first time or looking to grow an existing portfolio, our team can help you identify opportunities aligned with your objectives.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; font-size: 15px; font-weight: 600; margin-top: 28px"><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>No-obligation advice</span><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>Independent research</span><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>Dedicated advisor</span><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>UK &amp; UAE investors</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px"><a class="btn" href="https://wa.me/447758133757" style="background: #25D366; color: #06301D"><svg width="18" height="18" viewBox="0 0 24 24" fill="#06301D" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>WhatsApp us</a><a class="btn" href="tel:+441133502822" style="background: transparent; color: #024C35; border: 1px solid #024C35">Call 0113 350 2822</a></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 30px; padding: 38px 40px; box-shadow: 0 20px 50px rgba(2,40,28,.08)" class="pad-m">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="up" style="text-align: center; padding: 50px 10px"><div style="width: 64px; height: 64px; border-radius: 50%; background: #024C35; color: #FFFFFF; font-size: 28px; display: inline-flex; align-items: center; justify-content: center">✓</div><div class="pf" style="font-size: 30px; margin-top: 20px">Thank you</div><p style="font-size: 16px; line-height: 1.7; color: #3E4A44; margin: 10px 0 0">An advisor will contact you within one working day.</p></div></sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}"><form style="display: grid; gap: 16px">
+<div class="pf" style="font-size: 26px">Book your free consultation</div>
+<p style="margin: -8px 0 4px; font-size: 14px; color: #5B6660">An advisor will contact you within one working day.</p>
+<label><span class="lbl">Full name</span><input class="inp" type="text" autocomplete="name"></label>
+<div class="frow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><label><span class="lbl">Email address</span><input class="inp" type="email" autocomplete="email"></label><label><span class="lbl">Phone number</span><input class="inp" type="tel" autocomplete="tel"></label></div>
+<div class="frow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><label><span class="lbl">Investment budget</span><select class="inp"><option>Please select</option><option>Under £150,000</option><option>£150,000 – £300,000</option><option>£300,000 – £500,000</option><option>£500,000 – £1m</option><option>£1m+</option></select></label><label><span class="lbl">Preferred location</span><select class="inp"><option>Please select</option><option>London</option><option>Manchester</option><option>Birmingham</option><option>Liverpool</option><option>Leeds</option><option>Bradford</option><option>Sheffield</option><option>Dubai</option><option>Abu Dhabi</option><option>UK — no preference</option><option>UAE — no preference</option><option>No preference</option></select></label></div>
+<label><span class="lbl">Investment goal</span><select class="inp"><option>Please select</option><option>Rental income</option><option>Capital growth</option><option>Balanced income and growth</option><option>Build a portfolio</option><option>Pension or long-term wealth</option></select></label>
+<button type="button" class="btn" onClick="{{send}}" style="border: 0; cursor: pointer; width: 100%; margin-top: 4px">Speak With Property Investment Expert <span class="ar">→</span></button>
+<p style="margin: 0; font-size: 12px; color: #5B6660; text-align: center">Your details are handled confidentially and never shared with third parties.</p>
+</form></sc-if>
+</div>
+</div>
+</section>
+
+<footer style="margin-top: 130px; background: #02291D; color: #C9D8CF; font-size: 15px; border-radius: 48px 48px 0 0">
+<div class="wrap" style="padding: 80px 0 36px">
+<div class="foot" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px">
+<div><a href="final-homepage.html" aria-label="Asset Bridge Management home"><img src="../assets/logo-light.png" alt="Asset Bridge Management" style="height: 84px; width: auto; display: block"></a><p style="line-height: 1.7; margin: 20px 0 0; max-width: 340px">A trusted property investment partner helping UK and UAE investors discover high-growth opportunities, maximise returns and build long-term wealth through strategic property investment.</p>
+<div style="display: flex; gap: 10px; margin-top: 24px">
+<a class="soc" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+<a class="soc" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a class="soc" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+<a class="soc" href="https://wa.me/447758133757" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" style="stroke: none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+<a class="soc" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+</div></div>
+<div><div style="color: #FFFFFF; font-weight: 600; margin-bottom: 16px">Invest</div><div class="navl" style="display: flex; flex-direction: column; gap: 11px"><a href="final-developments.html" style="color: #C9D8CF">Investment Opportunities</a><a href="final-developments.html" style="color: #C9D8CF">Buy To Let Investment</a><a href="final-developments.html" style="color: #C9D8CF">Off Plan Investment</a><a href="final-developments.html" style="color: #C9D8CF">Portfolio Management</a><a href="final-developments.html" style="color: #C9D8CF">Property Advisory</a></div></div>
+<div><div style="color: #FFFFFF; font-weight: 600; margin-bottom: 16px">Locations</div><div class="navl" style="display: flex; flex-direction: column; gap: 11px"><a href="final-locations.html" style="color: #C9D8CF">London · Manchester</a><a href="final-locations.html" style="color: #C9D8CF">Birmingham · Liverpool</a><a href="final-locations.html" style="color: #C9D8CF">Leeds · Bradford · Sheffield</a><a href="final-locations.html" style="color: #C9D8CF">Dubai · Abu Dhabi</a></div></div>
+<div><div style="color: #FFFFFF; font-weight: 600; margin-bottom: 16px">Contact</div><div class="navl" style="display: flex; flex-direction: column; gap: 11px"><span>60 Tottenham Court Road, London W1T 2EW</span><a href="tel:+441133502822" style="color: #C9D8CF">+44 113 350 2822</a><a href="mailto:enquiries@assetbridgemgt.co.uk" style="color: #C9D8CF">Enquiries@assetbridgemgt.co.uk</a><a href="https://wa.me/447758133757" style="color: #C9D8CF">WhatsApp an advisor</a></div></div>
+</div>
+<div class="footbar" style="display: flex; justify-content: space-between; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px"><span><a href="final-contact.html" style="margin-right: 18px">Contact</a>© 2026 Asset Bridge Management. All rights reserved.</span><span style="display: flex; gap: 24px; padding-right: 90px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span></div>
+</div>
+</footer>
+
+<a class="wa" href="https://wa.me/447758133757" aria-label="Chat with an advisor on WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 55; height: 60px; min-width: 60px; padding: 0 18px; box-sizing: border-box; border-radius: 999px; background: #25D366; color: #06301D; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; box-shadow: 0 10px 26px rgba(37,211,102,.35)"><span class="pulse" aria-hidden="true"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span class="walbl" style="color: #06301D">Chat with an advisor</span></a>
+<button onClick="{{toTop}}" aria-label="Back to top" style="position: fixed; right: 30px; bottom: 98px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #024C35; color: #FFFFFF; font-size: 18px; cursor: pointer; opacity: {{topOp}}; pointer-events: {{topPe}}; transition: opacity .4s; box-shadow: 0 10px 24px rgba(2,40,28,.25)">↑</button>
+</div>
+</template>
+<script type="text/plain" id="page-logic" data-props="{}">
+class Component extends PageLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ y: 0, menu: false, sent: false, vw: (typeof window !== 'undefined' ? window.innerWidth : 1440) }, this.pageState ? this.pageState() : {});
+  }
+  componentDidMount() {
+    this.onScroll = () => this.setState({ y: window.scrollY || document.documentElement.scrollTop || 0 });
+    this.onResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    if (this.pageMount) this.pageMount();
+    if (typeof location !== 'undefined' && location.hash.length > 1) { const jump = () => { const el = document.getElementById(location.hash.slice(1)); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' }); }; setTimeout(jump, 300); setTimeout(jump, 1200); }
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); if (this.pageUnmount) this.pageUnmount(); }
+  calcDefaults() {
+    return { price: 180000, dep: 25, sdlt: 10100, legal: 1500, broker: 1000, other: 800, mtype: 'io', rate: 4.75, term: 25,
+      rent: 1150, voidw: 2, otherInc: 0, svc: 1500, ground: 250, mgmt: 12, ins: 200, maint: 500, cert: 150, growth: 4, hold: 10 };
+  }
+  pageState() { return Object.assign({ open: 'prop', tab: 'rent', gl: 0, lib: false }, this.calcDefaults()); }
+  calc(S) {
+    const n = (k) => { const v = Number(S[k]); return isFinite(v) ? v : 0; };
+    const price = n('price'), depPct = Math.min(100, Math.max(0, n('dep')));
+    const depAmt = price * depPct / 100, loan = Math.max(0, price - depAmt);
+    const fees = n('sdlt') + n('legal') + n('broker') + n('other');
+    const cash = depAmt + fees;
+    const rate = n('rate') / 100, term = Math.max(1, n('term'));
+    let mortAnnual = 0, monthlyPay = 0, balance = loan;
+    if (loan > 0) {
+      if (S.mtype === 'rep') {
+        const r = rate / 12, N = term * 12;
+        monthlyPay = r > 0 ? loan * r / (1 - Math.pow(1 + r, -N)) : loan / N;
+        const k = Math.min(N, n('hold') * 12);
+        balance = r > 0 ? loan * Math.pow(1 + r, k) - monthlyPay * (Math.pow(1 + r, k) - 1) / r : loan - monthlyPay * k;
+        balance = Math.max(0, balance);
+      } else {
+        monthlyPay = loan * rate / 12;
+      }
+      mortAnnual = monthlyPay * 12;
+    }
+    const gross = n('rent') * 12;
+    const voidAmt = gross * Math.min(52, n('voidw')) / 52;
+    const collected = gross - voidAmt;
+    const eff = collected + n('otherInc');
+    const mgmtAmt = collected * n('mgmt') / 100;
+    const outgo = n('svc') + n('ground') + mgmtAmt + n('ins') + n('maint') + n('cert');
+    const net = eff - outgo;
+    const cashflow = net - mortAnnual;
+    const g = n('growth') / 100, hold = Math.max(1, n('hold'));
+    const growthAmt = price * g;
+    const value = price * Math.pow(1 + g, hold);
+    return { price, depPct, depAmt, loan, fees, cash, mortAnnual, monthlyPay, balance, gross, voidAmt, collected, eff, mgmtAmt, outgo, net, cashflow, growthAmt, value, hold,
+      netYield: price > 0 ? net / price : 0, grossYield: price > 0 ? gross / price : 0,
+      roiCash: cash > 0 ? cashflow / cash : 0, roiTotal: cash > 0 ? (cashflow + growthAmt) / cash : 0 };
+  }
+  pageVals(S, IMG, desk) {
+    const C = this.calc(S);
+    const gbp = (v) => (v < 0 ? '-£' : '£') + Math.round(Math.abs(v)).toLocaleString('en-GB');
+    const pc = (v) => (v * 100).toFixed(2) + '%';
+    const kfmt = (v) => v >= 1000000 ? '£' + (v / 1000000).toFixed(v % 1000000 ? 1 : 0) + 'm' : '£' + Math.round(v / 1000) + 'k';
+    const set = (k) => (e) => this.setState({ [k]: e.target.value });
+    const F = (k, label, hint, pre, suf, min, max, step, slider, extra) => {
+      const v = S[k];
+      const dec = String(step).indexOf('.') > -1 ? String(step).split('.')[1].length : 0;
+      const bump = (d) => () => { const cur = Number(this.state[k]) || 0; const nv = Math.min(max, Math.max(min, cur + d * step)); this.setState({ [k]: Number(nv.toFixed(dec)) }); };
+      const lab = (x) => pre === '£' ? kfmt(x) : x + (suf ? ' ' + suf : '');
+      return Object.assign({ label, hint, pre, suf, min, max, step, slider, val: v, set: set(k), inc: bump(1), dec: bump(-1), minL: lab(min), maxL: lab(max), note: '', quick: [] }, extra || {});
+    };
+    const depQuick = [25, 30, 40, 50, 100].map((p) => ({ t: p === 100 ? 'Cash buyer' : p + '%', cls: 'chip' + (Number(S.dep) === p ? ' on' : ''), pick: () => this.setState({ dep: p }) }));
+    const secRaw = [
+      ['prop', 'Property & purchase', gbp(C.cash) + ' in', [
+        F('price', 'Property value', 'Purchase price', '£', '', 50000, 1000000, 5000, true, { note: 'Deposit ' + gbp(C.depAmt) + ' · Mortgage ' + gbp(C.loan) }),
+        F('dep', 'Deposit', '100% = cash buyer', '', '%', 0, 100, 5, false, { quick: depQuick }),
+        F('sdlt', 'Stamp duty', 'From HMRC\u2019s SDLT calculator', '£', '', 0, 100000, 100, false),
+        F('legal', 'Legal fees', 'Solicitor and searches', '£', '', 0, 20000, 100, false),
+        F('broker', 'Mortgage / broker fees', 'Arrangement and advice', '£', '', 0, 20000, 100, false),
+        F('other', 'Survey, furniture & other', 'One-off costs', '£', '', 0, 50000, 100, false),
+      ]],
+      ['mort', 'Mortgage', C.loan > 0 ? gbp(C.monthlyPay) + '/mo' : 'Cash buyer', [
+        F('rate', 'Interest rate', 'Per year', '', '%', 0, 10, 0.05, true),
+        F('term', 'Term', 'Years', '', 'yrs', 5, 40, 1, true),
+      ]],
+      ['rent', 'Rental income', gbp(C.eff) + '/yr', [
+        F('rent', 'Monthly rent', 'Per calendar month', '£', '', 300, 6000, 25, true),
+        F('voidw', 'Void period', 'Weeks empty per year', '', 'wks', 0, 12, 1, true),
+        F('otherInc', 'Other income', 'Per year, e.g. parking', '£', '', 0, 10000, 50, false),
+      ]],
+      ['out', 'Outgoings', gbp(C.outgo) + '/yr', [
+        F('svc', 'Service charge', 'Per year', '£', '', 0, 6000, 50, true),
+        F('ground', 'Ground rent', 'Per year, 0 if freehold', '£', '', 0, 1000, 10, true),
+        F('mgmt', 'Management fee', '% of rent collected, incl. VAT \u00b7 ' + gbp(C.mgmtAmt) + '/yr', '', '%', 0, 20, 0.5, true),
+        F('ins', 'Landlord insurance', 'Per year', '£', '', 0, 3000, 10, false),
+        F('maint', 'Maintenance allowance', 'Per year', '£', '', 0, 5000, 50, false),
+        F('cert', 'Certificates & compliance', 'Gas safety, EICR, EPC', '£', '', 0, 2000, 10, false),
+      ]],
+      ['grow', 'Capital appreciation', S.hold + ' yrs', [
+        F('growth', 'Capital growth', 'Per year, your assumption', '', '%', 0, 10, 0.25, true),
+        F('hold', 'Hold period', 'Years', '', 'yrs', 1, 25, 1, true),
+      ]],
+    ];
+    const sections = secRaw.map(([id, t, sum, fields]) => {
+      const open = S.open === id;
+      return { t, sum, fields, open, exp: open ? 'true' : 'false', sign: open ? '\u2212' : '+', bd: open ? '#024C35' : '#EDE4D3', hbg: open ? '#FBF8F2' : '#FFFFFF',
+        sbg: open ? '#024C35' : '#F3EADB', sfg: open ? '#FFFFFF' : '#024C35', toggle: () => this.setState({ open: open ? '' : id }),
+        toggles: id === 'mort' ? [['io', 'Interest only'], ['rep', 'Repayment']].map(([k, l]) => ({ t: l, cls: 'chip' + (S.mtype === k ? ' on' : ''), pressed: S.mtype === k ? 'true' : 'false', pick: () => this.setState({ mtype: k }) })) : [] };
+    });
+    const pos = (v) => v >= 0 ? '#E9DCC4' : '#F0A58C';
+    const kpis = [
+      { k: 'ROI on cash in', v: pc(C.roiCash), n: gbp(C.cashflow) + ' \u00f7 ' + gbp(C.cash), c: pos(C.roiCash) },
+      { k: 'Monthly cashflow', v: gbp(C.cashflow / 12), n: C.loan > 0 ? 'After mortgage' : 'No mortgage', c: pos(C.cashflow) },
+      { k: 'Gross yield', v: pc(C.grossYield), n: 'Before costs', c: '#FFFFFF' },
+      { k: 'Total ROI yr 1', v: pc(C.roiTotal), n: 'Income + growth', c: pos(C.roiTotal) },
+      { k: 'Cash invested', v: gbp(C.cash), n: 'Deposit + costs', c: '#FFFFFF' },
+      { k: 'Net income', v: gbp(C.net), n: 'Before mortgage', c: pos(C.net) },
+    ];
+    const G = C.gross || 1;
+    const row = (t, v, kind) => {
+      const share = v / G;
+      const total = kind === 'total';
+      return { t, v: gbp(v), pct: (share * 100).toFixed(1) + '%', w: Math.min(100, Math.abs(share) * 100).toFixed(1) + '%',
+        c: total ? (v >= 0 ? '#024C35' : '#B5654A') : v >= 0 ? '#5E9C82' : '#D9A48F', vc: v < 0 ? '#9A4B33' : '#13201A', fw: total ? 700 : 400, line: total ? '#CDBFA4' : '#E6DAC5' };
+    };
+    const rows = [
+      row('Gross rent', C.gross, 'total'),
+      row('Void allowance (' + (Number(S.voidw) || 0) + ' wks)', -C.voidAmt),
+    ].concat(Number(S.otherInc) ? [row('Other income', Number(S.otherInc))] : []).concat([
+      row('Effective income', C.eff, 'total'),
+      row('Service charge', -(Number(S.svc) || 0)),
+      row('Ground rent', -(Number(S.ground) || 0)),
+      row('Management (' + (Number(S.mgmt) || 0) + '%)', -C.mgmtAmt),
+      row('Insurance', -(Number(S.ins) || 0)),
+      row('Maintenance', -(Number(S.maint) || 0)),
+      row('Certificates & compliance', -(Number(S.cert) || 0)),
+      row('Net income before mortgage', C.net, 'total'),
+    ]).concat(C.loan > 0 ? [row(S.mtype === 'rep' ? 'Mortgage payments' : 'Mortgage interest', -C.mortAnnual)] : []).concat([row('Net cashflow', C.cashflow, 'total')]);
+    const gain = C.value - C.price;
+    const flowTotal = C.cashflow * C.hold;
+    const sale = [
+      { k: 'Value after ' + C.hold + ' yrs', v: gbp(C.value), n: (Number(S.growth) || 0) + '% a year, your assumption' },
+      { k: 'Capital gain', v: gbp(gain), n: 'Before selling costs and tax' },
+      { k: 'Equity at the end', v: gbp(C.value - C.balance), n: C.loan > 0 ? (S.mtype === 'rep' ? 'After repaying ' + gbp(C.loan - C.balance) : 'Loan of ' + gbp(C.loan) + ' outstanding') : 'Cash purchase' },
+      { k: 'Total return on cash', v: C.cash > 0 ? pc((gain + flowTotal) / C.cash) : '\u2013', n: 'Gain + ' + C.hold + ' yrs of cashflow' },
+    ];
+    const tabsRaw = [['rent', 'Where the rent goes'], ['sale', 'Over the hold period']];
+    const glossRaw = [
+      ['Gross yield', 'Annual rent divided by purchase price. A property costing £200,000 and renting for £1,000 per month produces £12,000 a year, a gross yield of 6%. It is simple, comparable and almost never what you actually receive.'],
+      ['Net yield', 'Net yield subtracts the real costs of ownership: service charge, ground rent, management fees, insurance, maintenance provision, void allowance and compliance costs. Two properties advertising identical gross yields can differ by more than a percentage point net.'],
+      ['ROI on cash', 'Net income after mortgage interest, divided by the capital you actually deployed (deposit plus purchase costs). It is the figure that tells you how hard your money is working.'],
+      ['Void period', 'The weeks a property sits empty between tenancies. Modelling a realistic void allowance keeps the projection honest; the example above allows two weeks a year.'],
+    ];
+    const docsRaw = [
+      ['UK & UAE Property Investment Guide 2026', 'PDF \u00b7 42 pages', 'PDF', 'The complete starting point: how yields work in the UK and UAE, financing structures, tax treatment, city selection and the ten most common investor mistakes.'],
+      ['City Market Reports', 'PDF \u00b7 4 reports', 'PDF', 'Individual reports for London, Manchester, Birmingham, Liverpool, Leeds, Bradford, Sheffield, Dubai and Abu Dhabi with pricing evidence, rental data and development pipelines.'],
+      ['Yield & Cashflow Calculator', 'Spreadsheet', 'XLSX', 'Our internal model for gross yield, net yield, mortgage cost, void allowance and five-year total return: the same one our advisors use.'],
+      ['Buy-to-Let Purchase Checklist', 'PDF \u00b7 9 pages', 'PDF', 'Every check, cost and legal step from offer to completion, including stamp duty banding and licensing requirements.'],
+    ];
+    const dlooks = [
+      { bg: '#024C35', fg: '#FFFFFF', pgBg: '#FFFFFF', pgFold: '#E9DCC4', pgLine: '#DCCFB7', pgTxt: '#024C35', chipBg: 'rgba(255,255,255,.14)', chipFg: '#FFFFFF' },
+      { bg: '#F3EADB', fg: '#13201A', pgBg: '#024C35', pgFold: '#0A6B4C', pgLine: 'rgba(255,255,255,.3)', pgTxt: '#E9DCC4', chipBg: '#FFFFFF', chipFg: '#024C35' },
+      { bg: '#FFFFFF', fg: '#13201A', pgBg: '#E9DCC4', pgFold: '#024C35', pgLine: 'rgba(2,41,29,.2)', pgTxt: '#024C35', chipBg: '#F3EADB', chipFg: '#024C35' },
+      { bg: '#02291D', fg: '#FFFFFF', pgBg: '#F3EADB', pgFold: '#CDA454', pgLine: 'rgba(2,41,29,.18)', pgTxt: '#02291D', chipBg: 'rgba(255,255,255,.14)', chipFg: '#E9DCC4' },
+    ];
+    const docs = docsRaw.map(([t, fmt, ext, txt], i) => Object.assign({ t, fmt, ext, txt, dl: ['', 'd1', 'd2', 'd3'][i] }, dlooks[i]));
+    const logoDark = '../assets/logo.png', logoLight = '../assets/logo-light.png';
+    const fan = docsRaw.map(([t, fmt], i) => ({ t, fmt, fw: 'fw' + (i + 1), fc: 'fc' + (i + 1), bg: dlooks[i].bg, fg: dlooks[i].fg, logo: (i === 0 || i === 3) ? logoLight : logoDark }));
+    const title = 'Guides and tools for serious investors';
+    return {
+      heroWords: title.split(' ').map((t, k) => ({ t, d: (0.15 + k * 0.08).toFixed(2) + 's' })),
+      fan, docs, libSent: S.lib, libOpen: !S.lib, sendLib: () => this.setState({ lib: true }),
+      sections, kpis, out: { netYield: pc(C.netYield), netYieldNote: gbp(C.net) + ' net income \u00f7 ' + gbp(C.price) },
+      reset: () => this.setState(this.calcDefaults()),
+      tabs: tabsRaw.map(([k, t]) => ({ t, cls: 'chip' + (S.tab === k ? ' on' : ''), pressed: S.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k }) })),
+      tabRent: S.tab === 'rent', tabSale: S.tab === 'sale',
+      tabNote: S.tab === 'rent' ? 'Year 1, per year. % is each line as a share of gross rent.' : 'Rent and costs held at year 1 levels.',
+      rows, sale,
+      gloss: glossRaw.map(([t, d], i) => ({ t, d, on: i === S.gl, exp: i === S.gl ? 'true' : 'false', sign: i === S.gl ? '\u2212' : '+', bg: i === S.gl ? '#024C35' : '#F3EADB', fg: i === S.gl ? '#FFFFFF' : '#024C35', pick: () => this.setState({ gl: i === S.gl ? -1 : i }) })),
+    };
+  }
+  renderVals() {
+    const S = this.state;
+    const desk = (S.vw || 1440) > 1100;
+    const IMG = { london: '../assets/london.jpg', manc: '../assets/manchester.jpg', dubai: '../assets/dubai.jpg', bham: '../assets/birmingham.jpg', lpool: '../assets/liverpool.jpg', billy: '../assets/billy-akhtar.jpg', aiden: '../assets/aiden-van-sertima.jpg', interior: '../assets/interior.jpg', exterior: '../assets/exterior.jpg', uae: '../assets/uae.jpg', dining: '../assets/dining.jpg', pw: '../assets/manchester-aerial.jpg', ad: '../assets/abu-dhabi.jpg' };
+    const base = { hdShadow: S.y > 10 ? '0 6px 24px rgba(2,40,28,.08)' : 'none', menuOpen: S.menu, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      topOp: S.y > 900 ? 1 : 0, topPe: S.y > 900 ? 'auto' : 'none', toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      sent: S.sent, notSent: !S.sent, send: () => this.setState({ sent: true }) };
+    return Object.assign(base, this.pageVals(S, IMG, desk));
+  }
+}
+</script>
+</body>
+</html>

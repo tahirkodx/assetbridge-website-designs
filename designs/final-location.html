@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manchester · Asset Bridge Management</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+.wrap{width:min(1280px,calc(100% - 64px));margin-left:auto;margin-right:auto}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.so{font-family:Sora,'DM Sans',sans-serif}
+.fade{animation:fd 1s ease both}@keyframes fd{from{opacity:0}to{opacity:1}}
+.kb{animation:kb 9s ease-out both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.up{animation:up .7s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.prog{animation:prog 7s linear both}@keyframes prog{from{width:0}to{width:100%}}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.word>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.75,.2,1) both}@keyframes rise{from{transform:translateY(105%);opacity:0}to{transform:none;opacity:1}}
+@keyframes rvup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}@keyframes rvl{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}@keyframes rvr{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes rvs{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}@keyframes clipin{from{clip-path:inset(18% 18% 18% 18% round 34px)}to{clip-path:inset(0 0 0 0 round 34px)}}
+@supports (animation-timeline: view()){.rv{animation:rvup linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rvl{animation:rvl linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rvr{animation:rvr linear both;animation-timeline:view();animation-range:entry 0% entry 60%}.rvs{animation:rvs linear both;animation-timeline:view();animation-range:entry 0% entry 55%}.clip{animation:clipin linear both;animation-timeline:view();animation-range:entry 0% cover 35%}.d1{animation-range:entry 8% entry 68%}.d2{animation-range:entry 16% entry 76%}.d3{animation-range:entry 24% entry 84%}}
+.marq{animation:marq 38s linear infinite}.marq:hover{animation-play-state:paused}.revA{animation-duration:70s}.revB{animation-duration:80s;animation-direction:reverse}.revrow:hover .marq{animation-play-state:paused}.rcard{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}.rcard:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 50px rgba(2,40,28,.16) !important}@keyframes marq{to{transform:translateX(-50%)}}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-120%);transition:transform .9s ease}.shine:hover::after{transform:translateX(120%)}
+.wa{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.wa:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 16px 34px rgba(37,211,102,.45)}.wa .pulse{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:pulse 2.4s ease-out infinite}@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.walbl{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .5s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .5s}.wa:hover .walbl{max-width:240px;opacity:1;margin-left:10px}
+.ease{transition:all .7s cubic-bezier(.65,0,.35,1)}
+.lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(2,40,28,.25)}
+.zoom img{transition:transform .8s ease}.zoom:hover img{transform:scale(1.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#024C35;color:#FFFFFF;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:background .3s}.btn:hover{background:#0A6B4C}
+.btns{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#E9DCC4;color:#02291D;padding:16px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:background .3s}.btns:hover{background:#FFFFFF}
+.ghost{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.6);color:#FFFFFF;padding:13px 24px;border-radius:999px;font-size:14px;transition:background .3s,color .3s}.ghost:hover{background:#FFFFFF;color:#02291D}
+.ar{display:inline-block;transition:transform .35s cubic-bezier(.65,0,.35,1)}.btn:hover .ar,.btns:hover .ar,.lnk:hover .ar{transform:translateX(5px)}
+.round{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:transparent;color:#FFFFFF;cursor:pointer;font-size:20px;transition:background .3s,color .3s}.round:hover{background:#FFFFFF;color:#02291D}
+.navl a{transition:color .3s;color:#FFFFFF}.navl a:hover{color:#E9DCC4}
+.navd a{transition:color .3s;color:#13201A}.navd a:hover{color:#024C35}
+.soc{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}.soc:hover{background:#E9DCC4;border-color:#E9DCC4}.soc:hover svg{stroke:#02291D}
+.mb,.mline{display:none}
+@media (max-width:1100px){.dk{display:none !important}.mb{display:inline-flex}.h1{font-size:76px !important}.devs{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.calc,.guide,.team,.faq{grid-template-columns:1fr !important;gap:40px !important}.cities{height:auto !important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.cities>a{flex:0 0 44% !important;margin-top:0 !important;scroll-snap-align:start}.cities .im{height:380px !important}.mline{display:block}.dline{display:none !important}.steps{flex-wrap:wrap}.sec{padding-top:100px !important}.foot{grid-template-columns:1fr 1fr !important}}
+@media (max-width:680px){.rcard{flex-basis:300px !important;padding:24px !important}.wrap{width:calc(100% - 40px)}.hide-m{display:none !important}.hero{height:720px !important}.h1{font-size:46px !important}.tag{top:190px !important}.bar{left:20px !important;right:20px !important;transform:none !important;bottom:110px !important;flex-wrap:wrap;gap:14px 24px !important;padding:18px 20px !important;border-radius:26px !important;white-space:normal !important}.bar a{width:100%}.round{display:none}.h2{font-size:34px !important}.quote{font-size:24px !important}.devs{grid-template-columns:1fr !important}.devs a{height:360px !important}.cities>a{flex:0 0 80% !important}.cities .im{height:340px !important}.hd{flex-direction:column;align-items:flex-start !important;gap:14px}.card{padding:30px 24px !important}.teamgrid{grid-template-columns:1fr 1fr !important}.foot{grid-template-columns:1fr !important}.footbar{flex-direction:column;gap:14px}.sec{padding-top:80px !important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade,.kb,.up,.prog,.rv,.rvl,.rvr,.rvs,.clip,.ease,.marq,.word>span,.wa .pulse{animation:none !important;transition:none !important}}
+
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #DCCFB7;background:#FFFFFF;color:#13201A;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap}.chip:hover{border-color:#024C35}.chip.on{background:#024C35;border-color:#024C35;color:#FFFFFF}
+.chipd{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.3);background:transparent;color:#FFFFFF;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap}.chipd:hover{border-color:#E9DCC4}.chipd.on{background:#E9DCC4;border-color:#E9DCC4;color:#02291D}
+.inp{width:100%;box-sizing:border-box;border:1px solid #DCCFB7;background:#FFFFFF;border-radius:16px;padding:15px 18px;font-size:15px;color:#13201A;font-family:inherit;outline:none;transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}.inp:focus{border-color:#024C35;box-shadow:0 0 0 4px rgba(2,76,53,.1)}
+select.inp{background-image:linear-gradient(45deg,transparent 50%,#024C35 50%),linear-gradient(135deg,#024C35 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.lbl{display:block;font-size:13px;font-weight:600;color:#3E4A44;margin-bottom:7px}
+.navd a.act{color:#024C35}.navd a.act::after{content:"";display:block;height:2px;background:#024C35;border-radius:2px;margin-top:4px}
+.crumb a{color:inherit;opacity:.75;transition:opacity .3s}.crumb a:hover{opacity:1}
+.tick{width:22px;height:22px;border-radius:50%;background:#024C35;color:#FFFFFF;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.phero{padding-top:96px}
+.cnt{font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr;gap:40px}.consult{grid-template-columns:1fr !important}.ptitle{font-size:64px !important}}
+@media (max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}.ptitle{font-size:42px !important}.pad-m{padding:30px 22px !important}.chips{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.frow{grid-template-columns:1fr !important}}
+.ltoc{color:#5B6660;border-left:2px solid transparent;transition:color .3s,border-color .3s}.ltoc:hover{color:#024C35;border-left-color:#024C35}
+.lanchor{scroll-margin-top:120px}
+.lfloat{animation:lflt 7s ease-in-out infinite}@keyframes lflt{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.lstat:first-child{border-left:0 !important}
+@media (max-width:1100px){.ledit{grid-template-columns:1fr !important;gap:0 !important}.lot{grid-template-columns:1fr !important}.lot>div:first-child{min-height:320px !important}.lot .pad-m{padding:44px 40px !important}.lopp{grid-template-columns:1fr !important}.lopp>span:first-child{min-height:280px !important}.lcollage{height:440px !important}.lstat:nth-child(3){border-left:0 !important}}
+@media (max-width:680px){.lcollage{height:340px !important}.lcollage>div:first-child{height:280px !important;width:90% !important}.lfloat{height:160px !important;width:52% !important}.lbadge{right:10px !important;bottom:10px !important;padding:12px 16px !important}.lbadge .pf{font-size:26px !important}.lstat{border-left:0 !important;padding:22px 4px !important;border-top:1px solid rgba(255,255,255,.14)}.lhero{border-radius:0 0 32px 32px !important;padding-top:36px !important}article p.pf{font-size:22px !important}figure blockquote{font-size:24px !important}figure{padding:40px 28px !important}#pipeline .rvl,#pipeline .rvr,#report{padding:32px 26px !important}}
+@media (prefers-reduced-motion:reduce){.lfloat{animation:none !important}}
+</style>
+<script src="../assets/theme.js" defer></script>
+<script src="../assets/page.js" defer></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #13201A; background: #FFFFFF; font-size: 16px; overflow-x: clip">
+<header style="position: fixed; left: 0; right: 0; top: 0; z-index: 60; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: {{hdShadow}}; transition: box-shadow .4s">
+<div class="wrap" style="height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<a href="final-homepage.html" aria-label="Asset Bridge Management home"><img src="../assets/logo.png" alt="Asset Bridge Management" style="height: 66px; width: auto; display: block"></a>
+<nav class="navd dk" style="display: flex; gap: 34px; font-size: 15px; font-weight: 500"><a href="final-developments.html">Developments</a><a href="final-locations.html" class="act">Locations</a><a href="final-resources.html">Resources</a><a href="final-about.html">About Us</a><a href="final-blog.html">Blog</a></nav>
+<div style="display: flex; align-items: center; gap: 12px"><a class="btn hide-m" href="final-contact.html" style="padding: 12px 22px">Book Free Consultation</a><button class="mb" onClick="{{openMenu}}" aria-label="Open menu" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #D8CDB8; background: #FFFFFF; cursor: pointer; align-items: center; justify-content: center"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="#13201A" stroke-width="1.6"/></svg></button></div>
+</div>
+</header>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div class="fade" style="position: fixed; inset: 0; z-index: 90; background: #02291D; color: #FFFFFF; display: flex; flex-direction: column; padding: 22px 24px 32px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center"><img src="../assets/logo-light.png" alt="Asset Bridge Management" style="height: 58px; width: auto"><button onClick="{{closeMenu}}" aria-label="Close menu" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: transparent; color: #FFFFFF; cursor: pointer; font-size: 22px">×</button></div>
+<nav style="display: flex; flex-direction: column; gap: 4px; margin-top: 44px; font-size: 32px" class="pf"><a class="up" href="final-homepage.html" style="padding: 8px 0">Home</a><a class="up" href="final-developments.html" style="padding: 8px 0; animation-delay: 0.00s">Developments</a><a class="up" href="final-locations.html" style="padding: 8px 0; animation-delay: 0.05s">Locations</a><a class="up" href="final-resources.html" style="padding: 8px 0; animation-delay: 0.10s">Resources</a><a class="up" href="final-about.html" style="padding: 8px 0; animation-delay: 0.15s">About Us</a><a class="up" href="final-blog.html" style="padding: 8px 0; animation-delay: 0.20s">Blog</a></nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px"><a class="btns" href="final-contact.html">Book a consultation</a><a class="ghost" href="tel:+441133502822" style="padding: 16px 28px; font-size: 15px">Call 0113 350 2822</a></div>
+</div>
+</sc-if>
+
+<section class="phero" style="position: relative; color: #FFFFFF">
+<div class="lhero" style="background: #02291D; border-radius: 0 0 48px 48px; padding: 60px 0 0; overflow: hidden">
+<div class="wrap split" style="align-items: center; gap: 60px">
+<div>
+<div class="crumb up" style="font-size: 14px; color: #E9DCC4"><a href="final-homepage.html">Home</a> <span style="opacity: .5; margin: 0 8px">/</span> <a href="final-locations.html">Locations</a> <span style="opacity: .5; margin: 0 8px">/</span> Manchester</div>
+<div class="up" style="animation-delay: .1s; display: inline-block; margin-top: 26px; font-size: 14px; border: 1px solid #E9DCC4; color: #F3EADB; padding: 8px 18px; border-radius: 999px">United Kingdom · Manchester investment guide</div>
+<h1 class="so ptitle" aria-label="Manchester Property Investment" style="font-size: 84px; font-weight: 200; line-height: 1.04; letter-spacing: -.03em; margin: 24px 0 0"><sc-for list="{{heroWords}}" as="w" hint-placeholder-count="3"><span class="word" aria-hidden="true"><span style="animation-delay: {{w.d}}">{{w.t}}</span></span> </sc-for></h1>
+<p class="up pf" style="animation-delay: .5s; font-size: 26px; font-style: italic; color: #E9DCC4; margin: 20px 0 0">A city region that is still expanding</p>
+<div class="up" style="animation-delay: .65s; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px"><a class="btns" href="#report">Get the Manchester report <span class="ar">→</span></a><a class="ghost" href="#opportunities" style="padding: 16px 26px; font-size: 15px">View opportunities</a></div>
+</div>
+<div class="lcollage up" style="animation-delay: .3s; position: relative; height: 520px">
+<div class="clip" style="position: absolute; right: 0; top: 0; width: 82%; height: 420px; border-radius: 34px; overflow: hidden"><img class="kb" src="{{imgMain}}" alt="Manchester skyline" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="lfloat" style="position: absolute; left: 0; bottom: 0; width: 46%; height: 250px; border-radius: 28px; overflow: hidden; border: 6px solid #02291D; box-shadow: 0 24px 50px rgba(0,0,0,.35)"><img src="{{imgSecond}}" alt="Aerial view of central Manchester" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="lbadge" style="position: absolute; right: 28px; bottom: 40px; background: #E9DCC4; color: #02291D; border-radius: 22px; padding: 16px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3)"><div class="pf" style="font-size: 34px; line-height: 1">17.4%</div><div style="font-size: 13px; margin-top: 6px; font-weight: 600">Fastest UK sub-region growth</div></div>
+</div>
+</div>
+<div class="wrap" style="margin-top: 60px; border-top: 1px solid rgba(255,255,255,.14)">
+<div class="g4" style="gap: 0">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><div class="lstat rv" style="padding: 32px 26px 38px; border-left: 1px solid rgba(255,255,255,.14)"><div class="pf cnt" style="font-size: 44px; color: #E9DCC4; line-height: 1">{{s.v}}</div><div style="font-size: 14px; color: #C9D8CF; margin-top: 10px">{{s.k}}</div></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top: 120px">
+<div class="ledit" style="display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 80px; align-items: start">
+<aside class="lside dk" style="position: sticky; top: 130px">
+<div style="font-size: 13px; font-weight: 700; color: #5B6660">On this page</div>
+<nav style="display: flex; flex-direction: column; margin-top: 14px; border-left: 2px solid #EDE4D3">
+<sc-for list="{{toc}}" as="t" hint-placeholder-count="5"><a class="ltoc" href="{{t.href}}" style="padding: 10px 0 10px 18px; margin-left: -2px; font-size: 15px">{{t.t}}</a></sc-for>
+</nav>
+<a class="btn" href="#consult" style="margin-top: 30px; padding: 13px 22px; font-size: 14px">Speak to a specialist</a>
+</aside>
+<article style="max-width: 760px">
+<div id="overview" class="lanchor">
+<div class="rv" style="font-size: 14px; color: #024C35; font-weight: 600">Market overview</div>
+<h2 class="pf h2 rv" style="font-size: 52px; line-height: 1.08; margin: 12px 0 0">Investing in Manchester</h2>
+<p class="rv pf" style="font-size: 26px; line-height: 1.45; color: #13201A; margin: 28px 0 0">Manchester has evolved from a regional powerhouse into one of the UK's most important economic and investment destinations, and its transformation is far from over.</p>
+<p class="rv" style="font-size: 18px; line-height: 1.8; color: #3E4A44; margin: 24px 0 0">Greater Manchester's economy grew by 17.4% between 2017 and 2023, the fastest growth of any UK sub-region in that period. Manchester's average house price for mortgage buyers reached approximately £254,000 in April 2026, up from £249,000 a year earlier.</p>
+<p class="rv" style="font-size: 18px; line-height: 1.8; color: #3E4A44; margin: 20px 0 0">But what makes Manchester particularly compelling for investors is not simply where the city is today. It is where the city is going.</p>
+<h3 class="pf rv" style="font-size: 32px; line-height: 1.2; margin: 46px 0 0">A city expanding beyond its traditional boundaries</h3>
+<p class="rv" style="font-size: 18px; line-height: 1.8; color: #3E4A44; margin: 16px 0 0">Manchester's growth is increasingly spreading beyond the traditional city centre, with major regeneration schemes transforming neighbouring districts and creating new residential, commercial and employment hubs. One of the most significant examples is Old Trafford and Trafford Wharfside.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section class="wrap sec lanchor" id="old-trafford" style="padding-top: 100px">
+<div class="card rvs lot" style="background: #02291D; color: #FFFFFF; border-radius: 40px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr)">
+<div class="zoom" style="position: relative; min-height: 560px"><img src="{{imgSecond}}" alt="Central Manchester from above" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,41,29,0) 55%, rgba(2,41,29,1) 100%)"></span></div>
+<div class="pad-m" style="padding: 60px 60px 56px 40px">
+<div style="font-size: 14px; color: #E9DCC4; font-weight: 600">Regeneration focus</div>
+<h2 class="pf h2" style="font-size: 46px; line-height: 1.1; margin: 12px 0 0">Old Trafford &amp; Trafford Wharfside</h2>
+<p style="font-size: 16px; line-height: 1.75; color: #C9D8CF; margin: 18px 0 0">A 370-acre regeneration area is being developed around Old Trafford, with a much wider vision for Trafford Wharfside. The story is much bigger than a new football stadium.</p>
+<div class="chips" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px"><sc-for list="{{otTabs}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}">{{c.t}}</button></sc-for></div>
+<div style="margin-top: 26px; min-height: 190px; border-top: 1px solid rgba(255,255,255,.14); padding-top: 26px">
+<sc-for list="{{otTabs}}" as="c" hint-placeholder-count="1"><sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}"><div class="up"><div class="so cnt" style="font-size: 72px; font-weight: 200; line-height: 1; color: #E9DCC4">{{c.big}}</div><div style="font-size: 15px; font-weight: 600; margin-top: 10px">{{c.k}}</div><p style="font-size: 16px; line-height: 1.7; color: #C9D8CF; margin: 12px 0 0">{{c.d}}</p></div></sc-if></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec lanchor" id="why" style="padding-top: 120px">
+<div class="split" style="align-items: start">
+<div class="rvl">
+<div style="font-size: 14px; color: #024C35; font-weight: 600">Why this matters for investors</div>
+<h2 class="pf h2" style="font-size: 48px; line-height: 1.1; margin: 12px 0 0">Population, employment, infrastructure and capital, all moving together</h2>
+<p style="font-size: 17px; line-height: 1.8; color: #3E4A44; margin: 20px 0 0">Successful property investment is often about identifying where population, employment, infrastructure and capital investment are moving next. Manchester provides a rare combination of all four.</p>
+<p style="font-size: 17px; line-height: 1.8; color: #3E4A44; margin: 16px 0 0">The city continues to attract businesses, graduates and skilled workers across sectors including technology, finance, media, professional services, healthcare and education. For investors, this creates the opportunity to look beyond established prime locations and identify emerging areas positioned to benefit from Manchester's continued expansion.</p>
+</div>
+<figure class="rvr" style="margin: 0; background: #F3EADB; border-radius: 34px; padding: 48px 50px; position: relative">
+<span class="pf" aria-hidden="true" style="position: absolute; left: 34px; top: 6px; font-size: 120px; color: #024C35; opacity: .18; line-height: 1">“</span>
+<blockquote class="pf" style="margin: 0; font-size: 30px; line-height: 1.35; position: relative">We don't simply ask where Manchester is performing well today. We ask where Manchester is going next.</blockquote>
+<figcaption style="margin-top: 22px; font-size: 14px; font-weight: 600; color: #024C35">Asset Bridge Management research team</figcaption>
+<p style="font-size: 15px; line-height: 1.7; color: #3E4A44; margin: 22px 0 0; padding-top: 22px; border-top: 1px solid #DCCFB7">The most compelling opportunities can emerge before an area reaches its full potential.</p>
+</figure>
+</div>
+</section>
+
+<section class="wrap sec lanchor" id="market" style="padding-top: 120px">
+<div class="hd rv" style="display: flex; justify-content: space-between; align-items: end; gap: 30px"><h2 class="pf h2" style="font-size: 52px; line-height: 1.08; margin: 0">The market in three measures</h2><p style="font-size: 16px; color: #5B6660; margin: 0; max-width: 380px">Demand, people and prices: the evidence behind our Manchester view.</p></div>
+<div class="g3" style="margin-top: 44px">
+<sc-for list="{{measures}}" as="m" hint-placeholder-count="3">
+<div class="lift rvs {{m.dl}}" style="background: {{m.bg}}; color: {{m.fg}}; border-radius: 30px; padding: 34px 32px; display: flex; flex-direction: column; min-height: 300px; box-sizing: border-box; border: 1px solid #EDE4D3">
+<span style="width: 50px; height: 50px; border-radius: 50%; background: {{m.dotBg}}; display: inline-flex; align-items: center; justify-content: center"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{m.dot}}"></span></span>
+<div class="pf" style="font-size: 28px; margin-top: 26px">{{m.t}}</div>
+<p style="font-size: 15px; line-height: 1.7; margin: 12px 0 0; opacity: .85">{{m.txt}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap sec lanchor" id="pipeline" style="padding-top: 120px">
+<div class="g2" style="gap: 24px">
+<div class="rvl" style="border: 1px solid #E4DACB; border-radius: 34px; padding: 44px 46px" >
+<div style="font-size: 14px; color: #024C35; font-weight: 600">Investment advantages</div>
+<h3 class="pf" style="font-size: 34px; margin: 10px 0 24px">Why Manchester, now</h3>
+<sc-for list="{{advantages}}" as="a" hint-placeholder-count="4"><div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #EDE4D3; font-size: 16px; line-height: 1.55"><span class="tick" style="margin-top: 1px">✓</span>{{a}}</div></sc-for>
+</div>
+<div class="rvr" style="background: #024C35; color: #FFFFFF; border-radius: 34px; padding: 44px 46px">
+<div style="font-size: 14px; color: #E9DCC4; font-weight: 600">Pipeline</div>
+<h3 class="pf" style="font-size: 34px; margin: 10px 0 24px">Future development</h3>
+<sc-for list="{{pipeline}}" as="a" hint-placeholder-count="4"><div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.16); font-size: 16px; line-height: 1.55"><span style="width: 22px; height: 22px; border-radius: 50%; background: #E9DCC4; color: #02291D; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px">→</span>{{a}}</div></sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap sec lanchor" id="opportunities" style="padding-top: 120px">
+<div class="split" style="grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: stretch">
+<a class="lift zoom rvl lopp" href="final-development.html" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #FFFFFF; border: 1px solid #EDE4D3; border-radius: 34px; overflow: hidden">
+<span class="shine" style="display: block; position: relative; min-height: 380px; background: #0A3B2B"><img src="{{imgOpp}}" alt="Northern Gateway Collection" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 18px; top: 18px; font-size: 12px; background: #E9DCC4; color: #02291D; padding: 6px 12px; border-radius: 999px; font-weight: 700">Under Construction</span></span>
+<span style="display: flex; flex-direction: column; padding: 30px 30px 28px">
+<span style="font-size: 13px; color: #024C35; font-weight: 600">Available now · Manchester opportunities</span>
+<span class="so" style="font-size: 28px; font-weight: 300; line-height: 1.2; margin-top: 10px">Northern Gateway Collection</span>
+<span style="font-size: 14px; color: #5B6660; margin-top: 6px">Ancoats, Manchester M4 · Residential Apartments</span>
+<span style="font-size: 15px; line-height: 1.6; color: #3E4A44; margin-top: 14px">High-yielding city centre apartments in Manchester's fastest-appreciating postcode, engineered for buy-to-let investors seeking dependable income with growth upside.</span>
+<span style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 20px">
+<span style="background: #F3EADB; border-radius: 16px; padding: 12px 14px"><span style="display: block; font-size: 12px; color: #5B6660">Yield</span><span class="pf" style="display: block; font-size: 22px; color: #024C35">6.4%</span></span>
+<span style="background: #F3EADB; border-radius: 16px; padding: 12px 14px"><span style="display: block; font-size: 12px; color: #5B6660">5yr growth</span><span class="pf" style="display: block; font-size: 22px; color: #024C35">19%</span></span>
+<span style="grid-column: 1 / -1; background: #024C35; color: #FFFFFF; border-radius: 16px; padding: 13px 16px; display: flex; justify-content: space-between"><span style="font-size: 13px; color: #C9D8CF">Prices</span><span style="font-weight: 700">From £232,000</span></span>
+</span>
+<span class="lnk" style="margin-top: 16px; font-weight: 600; color: #024C35">View opportunity <span class="ar">→</span></span>
+</span>
+</a>
+<div class="rvr" id="report" style="background: #F3EADB; border-radius: 34px; padding: 40px 42px; display: flex; flex-direction: column; scroll-margin-top: 120px">
+<div style="font-size: 14px; color: #024C35; font-weight: 600">Manchester report</div>
+<h3 class="pf" style="font-size: 34px; line-height: 1.15; margin: 10px 0 0">Request the current market report</h3>
+<p style="font-size: 15px; line-height: 1.7; color: #3E4A44; margin: 14px 0 0">Pricing evidence, rental data and the full development pipeline.</p>
+<div style="margin-top: auto; padding-top: 26px">
+<sc-if value="{{repSent}}" hint-placeholder-val="{{ false }}"><div class="up" style="display: flex; gap: 14px; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 20px"><span class="tick" style="width: 36px; height: 36px; font-size: 16px">✓</span><span style="font-size: 15px; font-weight: 600">The Manchester report is on its way to your inbox.</span></div></sc-if>
+<sc-if value="{{repOpen}}" hint-placeholder-val="{{ true }}"><form style="display: grid; gap: 12px">
+<label><span class="lbl">Full name</span><input class="inp" type="text" autocomplete="name"></label>
+<label><span class="lbl">Email address</span><input class="inp" type="email" autocomplete="email"></label>
+<button type="button" class="btn" onClick="{{sendRep}}" style="border: 0; cursor: pointer; width: 100%; margin-top: 4px">Get the report <span class="ar">→</span></button>
+</form></sc-if>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top: 100px">
+<div class="rv" style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid #E4DACB; border-bottom: 1px solid #E4DACB; padding: 28px 0">
+<div class="pf" style="font-size: 26px">Other investment cities</div>
+<div class="chips" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{cities}}" as="c" hint-placeholder-count="8"><a class="chip" href="final-location.html">{{c}} <span class="ar">→</span></a></sc-for></div>
+</div>
+</section>
+
+<section class="wrap sec" style="padding-top: 130px" id="consult">
+<div class="card rvs consult" style="background: #F3EADB; border-radius: 40px; padding: 60px 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center">
+<div>
+<div style="font-size: 14px; color: #024C35; font-weight: 600">Manchester advisory</div>
+<h2 class="pf h2" style="font-size: 50px; line-height: 1.08; margin: 12px 0 0">Speak To A Manchester Investment Specialist</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #3E4A44; margin: 18px 0 0; max-width: 520px">Whether you're investing for the first time or looking to grow an existing portfolio, our team can help you identify opportunities aligned with your objectives.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; font-size: 15px; font-weight: 600; margin-top: 28px"><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>No-obligation advice</span><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>Independent research</span><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>Dedicated advisor</span><span style="display: flex; align-items: center; gap: 10px"><span class="tick">✓</span>UK &amp; UAE investors</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px"><a class="btn" href="https://wa.me/447758133757" style="background: #25D366; color: #06301D"><svg width="18" height="18" viewBox="0 0 24 24" fill="#06301D" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>WhatsApp us</a><a class="btn" href="tel:+441133502822" style="background: transparent; color: #024C35; border: 1px solid #024C35">Call 0113 350 2822</a></div>
+</div>
+<div style="background: #FFFFFF; border-radius: 30px; padding: 38px 40px; box-shadow: 0 20px 50px rgba(2,40,28,.08)" class="pad-m">
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="up" style="text-align: center; padding: 50px 10px"><div style="width: 64px; height: 64px; border-radius: 50%; background: #024C35; color: #FFFFFF; font-size: 28px; display: inline-flex; align-items: center; justify-content: center">✓</div><div class="pf" style="font-size: 30px; margin-top: 20px">Thank you</div><p style="font-size: 16px; line-height: 1.7; color: #3E4A44; margin: 10px 0 0">An advisor will contact you within one working day.</p></div></sc-if>
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}"><form style="display: grid; gap: 16px">
+<div class="pf" style="font-size: 26px">Book your free consultation</div>
+<p style="margin: -8px 0 4px; font-size: 14px; color: #5B6660">An advisor will contact you within one working day.</p>
+<label><span class="lbl">Full name</span><input class="inp" type="text" autocomplete="name"></label>
+<div class="frow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><label><span class="lbl">Email address</span><input class="inp" type="email" autocomplete="email"></label><label><span class="lbl">Phone number</span><input class="inp" type="tel" autocomplete="tel"></label></div>
+<div class="frow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px"><label><span class="lbl">Investment budget</span><select class="inp"><option>Please select</option><option>Under £150,000</option><option>£150,000 – £300,000</option><option>£300,000 – £500,000</option><option>£500,000 – £1m</option><option>£1m+</option></select></label><label><span class="lbl">Preferred location</span><select class="inp"><option>Please select</option><option>London</option><option>Manchester</option><option>Birmingham</option><option>Liverpool</option><option>Leeds</option><option>Bradford</option><option>Sheffield</option><option>Dubai</option><option>Abu Dhabi</option><option>UK — no preference</option><option>UAE — no preference</option><option>No preference</option></select></label></div>
+<label><span class="lbl">Investment goal</span><select class="inp"><option>Please select</option><option>Rental income</option><option>Capital growth</option><option>Balanced income and growth</option><option>Build a portfolio</option><option>Pension or long-term wealth</option></select></label>
+<button type="button" class="btn" onClick="{{send}}" style="border: 0; cursor: pointer; width: 100%; margin-top: 4px">Request Consultation <span class="ar">→</span></button>
+<p style="margin: 0; font-size: 12px; color: #5B6660; text-align: center">Your details are handled confidentially and never shared with third parties.</p>
+</form></sc-if>
+</div>
+</div>
+</section>
+
+<footer style="margin-top: 130px; background: #02291D; color: #C9D8CF; font-size: 15px; border-radius: 48px 48px 0 0">
+<div class="wrap" style="padding: 80px 0 36px">
+<div class="foot" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px">
+<div><a href="final-homepage.html" aria-label="Asset Bridge Management home"><img src="../assets/logo-light.png" alt="Asset Bridge Management" style="height: 84px; width: auto; display: block"></a><p style="line-height: 1.7; margin: 20px 0 0; max-width: 340px">A trusted property investment partner helping UK and UAE investors discover high-growth opportunities, maximise returns and build long-term wealth through strategic property investment.</p>
+<div style="display: flex; gap: 10px; margin-top: 24px">
+<a class="soc" href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+<a class="soc" href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></svg></a>
+<a class="soc" href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+<a class="soc" href="https://wa.me/447758133757" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" style="stroke: none" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg></a>
+<a class="soc" href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+</div></div>
+<div><div style="color: #FFFFFF; font-weight: 600; margin-bottom: 16px">Invest</div><div class="navl" style="display: flex; flex-direction: column; gap: 11px"><a href="final-developments.html" style="color: #C9D8CF">Investment Opportunities</a><a href="final-developments.html" style="color: #C9D8CF">Buy To Let Investment</a><a href="final-developments.html" style="color: #C9D8CF">Off Plan Investment</a><a href="final-developments.html" style="color: #C9D8CF">Portfolio Management</a><a href="final-developments.html" style="color: #C9D8CF">Property Advisory</a></div></div>
+<div><div style="color: #FFFFFF; font-weight: 600; margin-bottom: 16px">Locations</div><div class="navl" style="display: flex; flex-direction: column; gap: 11px"><a href="final-locations.html" style="color: #C9D8CF">London · Manchester</a><a href="final-locations.html" style="color: #C9D8CF">Birmingham · Liverpool</a><a href="final-locations.html" style="color: #C9D8CF">Leeds · Bradford · Sheffield</a><a href="final-locations.html" style="color: #C9D8CF">Dubai · Abu Dhabi</a></div></div>
+<div><div style="color: #FFFFFF; font-weight: 600; margin-bottom: 16px">Contact</div><div class="navl" style="display: flex; flex-direction: column; gap: 11px"><span>60 Tottenham Court Road, London W1T 2EW</span><a href="tel:+441133502822" style="color: #C9D8CF">+44 113 350 2822</a><a href="mailto:enquiries@assetbridgemgt.co.uk" style="color: #C9D8CF">Enquiries@assetbridgemgt.co.uk</a><a href="https://wa.me/447758133757" style="color: #C9D8CF">WhatsApp an advisor</a></div></div>
+</div>
+<div class="footbar" style="display: flex; justify-content: space-between; margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px"><span><a href="final-contact.html" style="margin-right: 18px">Contact</a>© 2026 Asset Bridge Management. All rights reserved.</span><span style="display: flex; gap: 24px; padding-right: 90px"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span></div>
+</div>
+</footer>
+
+<a class="wa" href="https://wa.me/447758133757" aria-label="Chat with an advisor on WhatsApp" style="position: fixed; right: 24px; bottom: 24px; z-index: 55; height: 60px; min-width: 60px; padding: 0 18px; box-sizing: border-box; border-radius: 999px; background: #25D366; color: #06301D; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; box-shadow: 0 10px 26px rgba(37,211,102,.35)"><span class="pulse" aria-hidden="true"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span class="walbl" style="color: #06301D">Chat with an advisor</span></a>
+<button onClick="{{toTop}}" aria-label="Back to top" style="position: fixed; right: 30px; bottom: 98px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #024C35; color: #FFFFFF; font-size: 18px; cursor: pointer; opacity: {{topOp}}; pointer-events: {{topPe}}; transition: opacity .4s; box-shadow: 0 10px 24px rgba(2,40,28,.25)">↑</button>
+</div>
+</template>
+<script type="text/plain" id="page-logic" data-props="{}">
+class Component extends PageLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ y: 0, menu: false, sent: false, vw: (typeof window !== 'undefined' ? window.innerWidth : 1440) }, this.pageState ? this.pageState() : {});
+  }
+  componentDidMount() {
+    this.onScroll = () => this.setState({ y: window.scrollY || document.documentElement.scrollTop || 0 });
+    this.onResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+    if (this.pageMount) this.pageMount();
+    if (typeof location !== 'undefined' && location.hash.length > 1) { const jump = () => { const el = document.getElementById(location.hash.slice(1)); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'instant' }); }; setTimeout(jump, 300); setTimeout(jump, 1200); }
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); window.removeEventListener('resize', this.onResize); if (this.pageUnmount) this.pageUnmount(); }
+  pageState() { return { ot: 0, rep: false }; }
+  pageVals(S, IMG, desk) {
+    const title = 'Manchester Property Investment';
+    const otRaw = [
+      ['Homes', '15,000', 'New homes planned', 'A 370-acre regeneration area is being developed around Old Trafford, with plans for approximately 15,000 new homes.'],
+      ['Jobs', '48,000', 'Local jobs', 'The scheme is expected to support 48,000 local jobs and more than 90,000 jobs nationally.'],
+      ['Economy', '£7bn+', 'A year to the UK economy', 'The wider regeneration is expected to contribute more than £7 billion a year to the UK economy.'],
+      ['Stadium', '100,000', 'Seat stadium proposed', 'Manchester United\u2019s proposed new stadium, around 350 metres north-west of the existing ground, is intended to act as a catalyst for transport, housing, commercial development and public space.'],
+    ];
+    const otTabs = otRaw.map(([t, big, k, d], i) => ({ t, big, k, d, on: i === S.ot, cls: 'chipd' + (i === S.ot ? ' on' : ''), pressed: i === S.ot ? 'true' : 'false', pick: () => this.setState({ ot: i }) }));
+    const looks = [
+      { bg: '#FFFFFF', fg: '#13201A', dotBg: '#F3EADB', dot: '#024C35' },
+      { bg: '#02291D', fg: '#FFFFFF', dotBg: 'rgba(255,255,255,.12)', dot: '#E9DCC4' },
+      { bg: '#E9DCC4', fg: '#13201A', dotBg: '#FFFFFF', dot: '#024C35' },
+    ];
+    const measures = [
+      ['Population growth', 'Manchester continues to attract businesses, graduates and skilled workers. Growth is spreading beyond the traditional city centre into neighbouring districts, including Old Trafford and Trafford Wharfside.'],
+      ['Rental demand', 'Demand is supported by a broad employment base across technology, finance, media, professional services, healthcare and education, alongside new residential hubs taking shape around major regeneration schemes.'],
+      ['Average prices', 'Manchester\u2019s average house price for mortgage buyers reached approximately £254,000 in April 2026, up from £249,000 a year earlier.'],
+    ].map(([t, txt], i) => Object.assign({ t, txt, dl: ['', 'd1', 'd2'][i] }, looks[i]));
+    return {
+      heroWords: title.split(' ').map((t, k) => ({ t, d: (0.15 + k * 0.12).toFixed(2) + 's' })),
+      imgMain: IMG.manc, imgSecond: IMG.pw, imgOpp: IMG.exterior,
+      stats: [{ v: '17.4%', k: 'Sub-region growth (2017\u201323)' }, { v: '£254,000', k: 'Average house price' }, { v: '15,000', k: 'Old Trafford new homes' }, { v: '370 acres', k: 'Regeneration area' }],
+      toc: [{ t: 'Market overview', href: '#overview' }, { t: 'Old Trafford', href: '#old-trafford' }, { t: 'Why it matters', href: '#why' }, { t: 'Market measures', href: '#market' }, { t: 'Pipeline', href: '#pipeline' }, { t: 'Opportunities', href: '#opportunities' }],
+      otTabs, measures,
+      advantages: ['Fastest UK sub-region economic growth between 2017 and 2023', 'Regeneration spreading beyond the city centre, not only concentrating in it', 'Large housing and employment pipeline around Old Trafford', 'A chance to look beyond the established centre'],
+      pipeline: ['370-acre regeneration around Old Trafford and Trafford Wharfside', 'Around 15,000 new homes and 48,000 local jobs planned', 'Proposed 100,000-seat Manchester United stadium as a catalyst for wider development', 'New transport, housing, commercial space and public realm across the city region'],
+      repSent: S.rep, repOpen: !S.rep, sendRep: () => this.setState({ rep: true }),
+      cities: ['Birmingham', 'Bradford', 'Leeds', 'Liverpool', 'London', 'Sheffield', 'Dubai', 'Abu Dhabi'],
+    };
+  }
+  renderVals() {
+    const S = this.state;
+    const desk = (S.vw || 1440) > 1100;
+    const IMG = { london: '../assets/london.jpg', manc: '../assets/manchester.jpg', dubai: '../assets/dubai.jpg', bham: '../assets/birmingham.jpg', lpool: '../assets/liverpool.jpg', billy: '../assets/billy-akhtar.jpg', aiden: '../assets/aiden-van-sertima.jpg', interior: '../assets/interior.jpg', exterior: '../assets/exterior.jpg', uae: '../assets/uae.jpg', dining: '../assets/dining.jpg', pw: '../assets/manchester-aerial.jpg', ad: '../assets/abu-dhabi.jpg' };
+    const base = { hdShadow: S.y > 10 ? '0 6px 24px rgba(2,40,28,.08)' : 'none', menuOpen: S.menu, openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      topOp: S.y > 900 ? 1 : 0, topPe: S.y > 900 ? 'auto' : 'none', toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      sent: S.sent, notSent: !S.sent, send: () => this.setState({ sent: true }) };
+    return Object.assign(base, this.pageVals(S, IMG, desk));
+  }
+}
+</script>
+</body>
+</html>

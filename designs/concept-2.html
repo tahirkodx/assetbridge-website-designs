@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept 2 · Asset Bridge Management</title>
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Manrope:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF6}
+a{color:#0F2A22;text-decoration:none}a:hover{color:#8C6B2F}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.kb{animation:kb 7s ease-out forwards}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.fill{animation:fill 6.5s linear forwards}@keyframes fill{from{width:0}to{width:100%}}
+.fade{animation:fd .8s ease both}@keyframes fd{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline: view()){.reveal{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+.lift{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.zoom:hover .lift{transform:scale(1.05)}
+.btn:hover{background:#163A2F !important}.line:hover{background:rgba(255,255,255,.12) !important}
+@media (prefers-reduced-motion:reduce){.kb,.up,.fill,.fade,.reveal{animation:none !important}}
+@media (max-width:760px){.hide-sm{display:none !important}.hero-t{font-size:52px !important}.pad{padding-left:20px !important;padding-right:20px !important}}
+</style>
+<script src="../assets/page.js" defer></script>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family: Manrope, system-ui, sans-serif; color: #1D2B26; background: #FBFAF6; overflow: hidden">
+
+
+<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 3">
+<div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 22px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<img src="../assets/logo-light.png" alt="Asset Bridge Management" style="height: 62px; width: auto">
+<nav class="hide-sm" style="display: flex; gap: 32px; font-size: 15px">
+<a href="#developments" style="color: #FFFFFF">Developments</a><a href="#cities" style="color: #FFFFFF">Locations</a><a href="#how" style="color: #FFFFFF">How it works</a><a href="#reviews" style="color: #FFFFFF">Reviews</a><a href="#" style="color: #FFFFFF">Insights</a><a href="#" style="color: #FFFFFF">About</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a class="hide-sm" href="tel:+441133502822" style="color: #FFFFFF; font-size: 15px; margin-right: 8px">0113 350 2822</a>
+<a class="line" href="#contact" style="color: #FFFFFF; font-size: 15px; font-weight: 600; padding: 12px 20px; border: 1px solid rgba(255,255,255,.6); border-radius: 4px">Book a consultation</a>
+</div>
+</div>
+</header>
+
+
+<section aria-roledescription="carousel" aria-label="Featured developments" style="position: relative; height: 880px; overflow: hidden; background: #0F2A22">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+<sc-if value="{{s.active}}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="position: absolute; inset: 0">
+<img class="kb" src="{{s.img}}" alt="{{s.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,24,19,.55) 0%, rgba(10,24,19,0) 30%, rgba(10,24,19,.1) 55%, rgba(10,24,19,.82) 100%)"></div>
+<div class="pad" style="position: absolute; left: 0; right: 0; bottom: 170px; max-width: 1360px; margin: 0 auto; padding: 0 48px; color: #FFFFFF">
+<div class="up" style="font-size: 16px; color: #E9DDBF">{{s.place}}</div>
+<h1 class="serif up hero-t" style="font-size: 96px; line-height: 1; margin: 12px 0 0; max-width: 900px; animation-delay: .1s">{{s.title}}</h1>
+<div class="up" style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px; margin-top: 28px; animation-delay: .2s">
+<sc-for list="{{s.facts}}" as="f" hint-placeholder-count="3">
+<div><div style="font-size: 13px; color: #D5D0C4">{{f.k}}</div><div style="font-size: 22px; font-weight: 600; margin-top: 2px">{{f.v}}</div></div>
+</sc-for>
+<a class="btn" href="#" style="background: #0F2A22; color: #FFFFFF; font-weight: 600; font-size: 15px; padding: 16px 26px; border-radius: 4px">{{s.cta}}</a>
+</div>
+</div>
+</div>
+</sc-if>
+</sc-for>
+<div class="pad" style="position: absolute; left: 0; right: 0; bottom: 44px; z-index: 2; max-width: 1360px; margin: 0 auto; padding: 0 48px; display: flex; align-items: end; gap: 24px">
+<div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.go}}" style="background: none; border: 0; padding: 12px 0 0; text-align: left; cursor: pointer; color: #FFFFFF; font: 500 14px Manrope, sans-serif">
+<span style="display: block; height: 2px; background: rgba(255,255,255,.3); position: relative; overflow: hidden">
+<sc-if value="{{s.active}}" hint-placeholder-val="{{ false }}"><span class="fill" style="position: absolute; left: 0; top: 0; bottom: 0; background: #FFFFFF"></span></sc-if>
+</span>
+<span class="hide-sm" style="display: block; margin-top: 12px; opacity: {{s.op}}">{{s.title}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{prev}}" aria-label="Previous development" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #FFFFFF; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button onClick="{{next}}" aria-label="Next development" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #FFFFFF; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</section>
+
+
+<section class="pad" style="max-width: 1360px; margin: 0 auto; padding: 120px 48px 110px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 520px">
+<h2 class="serif reveal" style="font-size: 58px; line-height: 1.05; margin: 0; color: #0F2A22">Property investment advice for the UK and the UAE</h2>
+</div>
+<div style="flex: 1 1 440px">
+<p class="reveal" style="font-size: 19px; line-height: 1.7; margin: 0; color: #3B4943">Asset Bridge helps private investors buy residential property in London, Manchester, Birmingham, Liverpool, Dubai and Abu Dhabi. We research each location first, negotiate directly with developers, and give every client one advisor from the first call to completion.</p>
+<a href="#" style="display: inline-block; margin-top: 24px; font-weight: 600; border-bottom: 1px solid #8C6B2F; padding-bottom: 3px">About Asset Bridge</a>
+</div>
+<div ref="{{statsRef}}" style="flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; border-top: 1px solid #E3DED2; padding-top: 44px">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="4">
+<div><div class="serif" style="font-size: 64px; line-height: 1; color: #0F2A22">{{st.v}}</div><div style="font-size: 15px; color: #5C6A64; margin-top: 10px">{{st.k}}</div></div>
+</sc-for>
+</div>
+</section>
+
+
+<section id="developments" style="background: #F2EEE4; padding: 110px 0 120px">
+<div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 48px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+<h2 class="serif reveal" style="font-size: 54px; line-height: 1; margin: 0; color: #0F2A22">Current developments</h2>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<sc-for list="{{filters}}" as="fl" hint-placeholder-count="3">
+<sc-if value="{{fl.on}}" hint-placeholder-val="{{ false }}"><button onClick="{{fl.pick}}" style="cursor: pointer; font: 600 14px Manrope, sans-serif; padding: 11px 18px; border-radius: 4px; border: 1px solid #0F2A22; background: #0F2A22; color: #FFFFFF">{{fl.label}}</button></sc-if>
+<sc-if value="{{fl.off}}" hint-placeholder-val="{{ true }}"><button onClick="{{fl.pick}}" style="cursor: pointer; font: 600 14px Manrope, sans-serif; padding: 11px 18px; border-radius: 4px; border: 1px solid #C9C2B2; background: transparent; color: #1D2B26">{{fl.label}}</button></sc-if>
+</sc-for>
+<button onClick="{{oPrev}}" aria-label="Previous" style="width: 46px; height: 46px; margin-left: 14px; border-radius: 50%; border: 1px solid #C9C2B2; background: #FFFFFF; color: #0F2A22; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button onClick="{{oNext}}" aria-label="Next" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid #C9C2B2; background: #FFFFFF; color: #0F2A22; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+<div style="margin-top: 48px; padding-left: max(48px, calc((100% - 1360px) / 2 + 48px))">
+<div style="display: flex; gap: 24px; transition: transform .8s cubic-bezier(.2,.7,.2,1); transform: translateX({{oShift}})">
+<sc-for list="{{opps}}" as="o" hint-placeholder-count="4">
+<a class="zoom" href="#" style="flex: 0 0 420px; background: #FFFFFF; color: #1D2B26; display: block; border-radius: 4px; overflow: hidden">
+<div style="height: 300px; overflow: hidden; position: relative"><img class="lift" src="{{o.img}}" alt="{{o.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<span style="position: absolute; top: 16px; left: 16px; background: #FFFFFF; color: #0F2A22; font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 3px">{{o.status}}</span></div>
+<div style="padding: 24px 26px 26px">
+<div style="font-size: 14px; color: #5C6A64">{{o.area}}</div>
+<div class="serif" style="font-size: 32px; line-height: 1.1; margin-top: 6px; color: #0F2A22">{{o.name}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid #ECE7DC">
+<div><div style="font-size: 12px; color: #5C6A64">Prices from</div><div style="font-weight: 600; margin-top: 4px">{{o.price}}</div></div>
+<div><div style="font-size: 12px; color: #5C6A64">Net yield</div><div style="font-weight: 600; margin-top: 4px">{{o.yld}}</div></div>
+<div><div style="font-size: 12px; color: #5C6A64">5-year growth</div><div style="font-weight: 600; margin-top: 4px">{{o.growth}}</div></div>
+</div>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+
+<section id="cities" class="pad" style="max-width: 1360px; margin: 0 auto; padding: 120px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 360px">
+<h2 class="serif reveal" style="font-size: 54px; line-height: 1.05; margin: 0 0 14px; color: #0F2A22">Where we invest</h2>
+<p class="reveal" style="font-size: 17px; line-height: 1.65; color: #3B4943; margin: 0 0 32px">Each city has its own guide covering rents, new supply, transport and the areas we recommend.</p>
+<ul style="list-style: none; padding: 0; margin: 0">
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="6">
+<li style="border-top: 1px solid #E3DED2">
+<button onMouseEnter="{{c.pick}}" onFocus="{{c.pick}}" onClick="{{c.pick}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; cursor: pointer; padding: 16px 0; text-align: left">
+<span class="serif" style="font-size: 34px; color: {{c.col}}; transition: color .3s, padding .3s; padding-left: {{c.indent}}">{{c.n}}</span>
+<span style="font: 500 14px Manrope, sans-serif; color: #5C6A64">{{c.m}}</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 560px; position: relative; height: 620px; border-radius: 4px; overflow: hidden; background: #0F2A22">
+<sc-for list="{{cities}}" as="c" hint-placeholder-count="1">
+<sc-if value="{{c.on}}" hint-placeholder-val="{{ true }}">
+<div class="fade" style="position: absolute; inset: 0">
+<img class="kb" src="{{c.img}}" alt="{{c.n}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<a href="#" style="position: absolute; left: 24px; bottom: 24px; background: #FFFFFF; color: #0F2A22; font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 4px">{{c.n}} investment guide</a>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</section>
+
+
+<section id="how" style="background: #0F2A22; color: #FFFFFF; padding: 110px 0">
+<div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end">
+<h2 class="serif reveal" style="font-size: 54px; line-height: 1.05; margin: 0">How it works</h2>
+<p class="reveal" style="font-size: 17px; color: #C9D3CE; margin: 0; max-width: 460px; line-height: 1.6">The same advisor looks after you at every stage.</p>
+</div>
+<ol style="list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li class="reveal" style="border-top: 1px solid #B8924A; padding: 26px 26px 0 0">
+<div style="font-size: 15px; color: #D9BE86; font-weight: 600">Step {{s.n}}</div>
+<div class="serif" style="font-size: 30px; margin-top: 12px">{{s.t}}</div>
+<div style="font-size: 15px; line-height: 1.6; color: #C9D3CE; margin-top: 10px">{{s.d}}</div>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+
+<section id="reviews" class="pad" style="max-width: 1360px; margin: 0 auto; padding: 120px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 320px">
+<h2 class="serif reveal" style="font-size: 54px; line-height: 1.05; margin: 0; color: #0F2A22">What our investors say</h2>
+<p style="font-size: 17px; color: #3B4943; margin: 18px 0 0">[RATING] out of 5 from [NUMBER] reviews on Trustpilot</p>
+<a href="#" style="display: inline-block; margin-top: 20px; font-weight: 600; border-bottom: 1px solid #8C6B2F; padding-bottom: 3px">Read all reviews</a>
+</div>
+<div style="flex: 2 1 560px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="1">
+<sc-if value="{{r.on}}" hint-placeholder-val="{{ true }}">
+<figure class="up" style="margin: 0">
+<blockquote class="serif" style="margin: 0; font-size: 46px; line-height: 1.15; color: #0F2A22">“{{r.q}}”</blockquote>
+<figcaption style="margin-top: 22px; font-size: 16px; color: #5C6A64">{{r.who}}, {{r.when}}</figcaption>
+</figure>
+</sc-if>
+</sc-for>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="4">
+<button onClick="{{r.pick}}" aria-label="Show review {{r.n}}" style="width: {{r.w}}; height: 3px; padding: 0; border: 0; cursor: pointer; background: {{r.bg}}; transition: width .4s"></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+
+<section id="contact" style="position: relative; overflow: hidden">
+<img src="../assets/interior-finishes.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: rgba(10,24,19,.78)"></div>
+<div class="pad" style="position: relative; max-width: 1360px; margin: 0 auto; padding: 110px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; color: #FFFFFF">
+<img class="reveal" src="../assets/billy-akhtar.jpg" alt="Billy Akhtar" style="width: 280px; height: 360px; object-fit: cover; object-position: top; border-radius: 4px">
+<div style="flex: 1 1 460px">
+<h2 class="serif reveal" style="font-size: 58px; line-height: 1.05; margin: 0">Speak to Billy Akhtar</h2>
+<p class="reveal" style="font-size: 18px; line-height: 1.65; color: #D5D0C4; max-width: 560px; margin: 18px 0 0">[ROLE]. Book a 30-minute consultation to talk through your budget and what you want the investment to do. We’ll follow up with a shortlist and the research behind each property.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+<a href="#" style="background: #FFFFFF; color: #0F2A22; font-weight: 600; padding: 17px 28px; border-radius: 4px">Book a consultation</a>
+<a class="line" href="tel:+441133502822" style="color: #FFFFFF; font-weight: 600; padding: 17px 28px; border-radius: 4px; border: 1px solid rgba(255,255,255,.6)">Call 0113 350 2822</a>
+</div>
+</div>
+</div>
+</section>
+
+
+<footer style="background: #0A1813; color: #B7C0BB; font-size: 15px">
+<div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 64px 48px 40px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
+<img src="../assets/logo-light.png" alt="Asset Bridge Management" style="height: 76px; width: auto; justify-self: start">
+<div style="display: flex; flex-direction: column; gap: 10px"><a href="#" style="color: #E6EAE8">Developments</a><a href="#" style="color: #E6EAE8">Locations</a><a href="#" style="color: #E6EAE8">Investment calculator</a><a href="#" style="color: #E6EAE8">Insights</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><a href="#" style="color: #E6EAE8">About us</a><a href="#" style="color: #E6EAE8">Reviews</a><a href="#" style="color: #E6EAE8">Investor portal</a><a href="#" style="color: #E6EAE8">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><a href="tel:+441133502822" style="color: #E6EAE8">0113 350 2822</a><a href="mailto:enquiries@assetbridgemgt.co.uk" style="color: #E6EAE8">enquiries@assetbridgemgt.co.uk</a></div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,.1); margin-top: 44px; padding-top: 22px; font-size: 13px; line-height: 1.6">© Asset Bridge Management. The value of property can go down as well as up. Yields and growth figures are projections and are not guaranteed. [COMPANY NUMBER AND REGISTERED ADDRESS]</div>
+</div>
+</footer>
+</div>
+</template>
+<script type="text/plain" id="page-logic" data-props="{&quot;autoplay&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true}}">
+class Component extends PageLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slide: 0, market: 'all', o: 0, city: 0, rev: 0, counted: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.props.autoplay === false) return;
+      this.setState((s) => ({ slide: (s.slide + 1) % 4, rev: (s.rev + 1) % 4 }));
+    }, 6500);
+    if (typeof IntersectionObserver === 'undefined') { this.setState({ counted: 1 }); return; }
+    this.io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting) || this.countTimer) return;
+      const t0 = Date.now();
+      this.countTimer = setInterval(() => {
+        const p = Math.min(1, (Date.now() - t0) / 1600);
+        this.setState({ counted: 1 - Math.pow(1 - p, 3) });
+        if (p >= 1) clearInterval(this.countTimer);
+      }, 40);
+    }, { threshold: 0.4 });
+    if (this.statsEl) this.io.observe(this.statsEl);
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.countTimer); if (this.io) this.io.disconnect(); }
+  renderVals() {
+    const S = this.state;
+    const IMG = { london: '../assets/london.jpg', manc: '../assets/manchester.jpg', dubai: '../assets/dubai.jpg', pw: '../assets/manchester-aerial.jpg', bham: '../assets/birmingham.jpg', lpool: '../assets/liverpool.jpg', ad: '../assets/abu-dhabi.jpg', interior: '../assets/interior-finishes.jpg' };
+    const raw = [
+      { title: 'Piccadilly Wharf', place: 'Store Street, Manchester M1', img: IMG.pw, alt: 'Aerial view of central Manchester', facts: [{ k: 'Prices from', v: '[£ PRICE]' }, { k: 'Status', v: 'Pre-launch' }, { k: 'Completion', v: '[YEAR]' }], cta: 'Request the price list' },
+      { title: 'Thames Quarter Residences', place: 'Nine Elms, London SW8', img: IMG.london, alt: 'London skyline', facts: [{ k: 'Prices from', v: '£585,000' }, { k: 'Net yield', v: '4.6%' }, { k: '5-year growth', v: '21%' }], cta: 'View development' },
+      { title: 'Marina Gate Residences', place: 'Dubai Marina', img: IMG.dubai, alt: 'Dubai Marina', facts: [{ k: 'Prices from', v: 'AED 1,200,000' }, { k: 'Net yield', v: '6.9%' }, { k: '5-year growth', v: '28%' }], cta: 'View development' },
+      { title: 'Northern Gateway Collection', place: 'Ancoats, Manchester M4', img: IMG.manc, alt: 'Manchester city centre', facts: [{ k: 'Prices from', v: '£232,000' }, { k: 'Net yield', v: '6.4%' }, { k: '5-year growth', v: '19%' }], cta: 'View development' },
+    ];
+    const slides = raw.map((s, i) => ({ ...s, active: i === S.slide, op: i === S.slide ? 1 : 0.6, go: () => this.setState({ slide: i }) }));
+    const allOpps = [
+      { m: 'uk', name: 'Piccadilly Wharf', area: 'Store Street, Manchester M1', status: 'Pre-launch', price: 'On request', yld: '[X.X%]', growth: '[XX%]', img: IMG.interior },
+      { m: 'uk', name: 'Thames Quarter Residences', area: 'Nine Elms, London SW8', status: 'Off plan', price: '£585,000', yld: '4.6%', growth: '21%', img: IMG.london },
+      { m: 'uae', name: 'Marina Gate Residences', area: 'Dubai Marina', status: 'Off plan', price: 'AED 1.2m', yld: '6.9%', growth: '28%', img: IMG.dubai },
+      { m: 'uk', name: 'Northern Gateway Collection', area: 'Ancoats, Manchester M4', status: 'Under construction', price: '£232,000', yld: '6.4%', growth: '19%', img: IMG.manc },
+      { m: 'uae', name: '[Abu Dhabi development]', area: 'Abu Dhabi', status: 'Coming soon', price: '[AED PRICE]', yld: '[X.X%]', growth: '[XX%]', img: IMG.ad },
+    ];
+    const opps = allOpps.filter((o) => S.market === 'all' || o.m === S.market);
+    const maxO = Math.max(0, opps.length - 1);
+    const oIdx = Math.min(S.o, maxO);
+    const filters = [['all', 'All'], ['uk', 'UK'], ['uae', 'UAE']].map(([k, label]) => ({ label, on: S.market === k, off: S.market !== k, pick: () => this.setState({ market: k, o: 0 }) }));
+    const cityRaw = [['London', 'UK', IMG.london], ['Manchester', 'UK', IMG.manc], ['Birmingham', 'UK', IMG.bham], ['Liverpool', 'UK', IMG.lpool], ['Dubai', 'UAE', IMG.dubai], ['Abu Dhabi', 'UAE', IMG.ad]];
+    const cities = cityRaw.map(([n, m, img], i) => ({ n, m, img, on: i === S.city, col: i === S.city ? '#0F2A22' : '#9AA39F', indent: i === S.city ? '14px' : '0px', pick: () => this.setState({ city: i }) }));
+    const c = S.counted;
+    const stats = [
+      { v: Math.round(18 * c) + '+', k: 'years advising property investors' },
+      { v: Math.round(96 * c) + '%', k: 'occupancy across managed homes' },
+      { v: (4.6 * c).toFixed(1) + '–' + (7.2 * c).toFixed(1) + '%', k: 'net yields on recent developments' },
+      { v: Math.round(18 * c) + ' days', k: 'average time to find a tenant' },
+    ];
+    const revRaw = [
+      ['Simply the most professional, helpful and easy company to deal with.', 'Chris Wilde', 'January 2026'],
+      ['Derry gave me amazing service and helped me understand everything.', 'Verified investor', 'February 2026'],
+      ['Derry was easy to deal with and very informative.', 'Khaled', 'January 2026'],
+      ['Derry was very helpful, always happy to keep us updated too!', 'Karim ElShorbagi', 'January 2026'],
+    ];
+    const reviews = revRaw.map(([q, who, when], i) => ({ q, who, when, n: i + 1, on: i === S.rev, w: i === S.rev ? '40px' : '16px', bg: i === S.rev ? '#0F2A22' : '#CFC8B8', pick: () => this.setState({ rev: i }) }));
+    return {
+      slides,
+      prev: () => this.setState((s) => ({ slide: (s.slide + 3) % 4 })),
+      next: () => this.setState((s) => ({ slide: (s.slide + 1) % 4 })),
+      statsRef: (el) => { this.statsEl = el; if (el && this.io) this.io.observe(el); },
+      stats, filters, opps,
+      oShift: (-oIdx * 444) + 'px',
+      oPrev: () => this.setState({ o: Math.max(0, oIdx - 1) }),
+      oNext: () => this.setState({ o: Math.min(maxO, oIdx + 1) }),
+      cities,
+      steps: [
+        { n: '1', t: 'Consultation', d: 'We talk through your goals, budget and timeline before recommending anything.' },
+        { n: '2', t: 'Research', d: 'We send you our analysis of the locations that suit you.' },
+        { n: '3', t: 'Shortlist', d: 'You review a small number of properties that meet our criteria.' },
+        { n: '4', t: 'Purchase', d: 'We coordinate the mortgage broker, solicitor and developer.' },
+        { n: '5', t: 'Aftercare', d: 'Lettings, annual reviews and advice on your next purchase.' },
+      ],
+      reviews,
+    };
+  }
+}
+</script>
+</body>
+</html>
