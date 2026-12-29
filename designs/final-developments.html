@@ -40,7 +40,7 @@ button,input{font-family:inherit}
 .soc{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}.soc:hover{background:#E9DCC4;border-color:#E9DCC4}.soc:hover svg{stroke:#02291D}
 .mb,.mline{display:none}
 @media (max-width:1100px){.dk{display:none !important}.mb{display:inline-flex}.h1{font-size:76px !important}.devs{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.calc,.guide,.team,.faq{grid-template-columns:1fr !important;gap:40px !important}.cities{height:auto !important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.cities>a{flex:0 0 44% !important;margin-top:0 !important;scroll-snap-align:start}.cities .im{height:380px !important}.mline{display:block}.dline{display:none !important}.steps{flex-wrap:wrap}.sec{padding-top:100px !important}.foot{grid-template-columns:1fr 1fr !important}}
-@media (max-width:680px){.rcard{flex-basis:300px !important;padding:24px !important}.wrap{width:calc(100% - 40px)}.hide-m{display:none !important}.hero{height:720px !important}.h1{font-size:46px !important}.tag{top:190px !important}.bar{left:20px !important;right:20px !important;transform:none !important;bottom:110px !important;flex-wrap:wrap;gap:14px 24px !important;padding:18px 20px !important;border-radius:26px !important;white-space:normal !important}.bar a{width:100%}.round{display:none}.h2{font-size:34px !important}.quote{font-size:24px !important}.devs{grid-template-columns:1fr !important}.devs a{height:360px !important}.cities>a{flex:0 0 80% !important}.cities .im{height:340px !important}.hd{flex-direction:column;align-items:flex-start !important;gap:14px}.card{padding:30px 24px !important}.teamgrid{grid-template-columns:1fr 1fr !important}.foot{grid-template-columns:1fr !important}.footbar{flex-direction:column;gap:14px}.sec{padding-top:80px !important}}
+@media (max-width:680px){.nomatch{grid-template-columns:1fr !important;padding:34px 24px !important}.nomatch .pf{font-size:32px !important}.rcard{flex-basis:300px !important;padding:24px !important}.wrap{width:calc(100% - 40px)}.hide-m{display:none !important}.hero{height:720px !important}.h1{font-size:46px !important}.tag{top:190px !important}.bar{left:20px !important;right:20px !important;transform:none !important;bottom:110px !important;flex-wrap:wrap;gap:14px 24px !important;padding:18px 20px !important;border-radius:26px !important;white-space:normal !important}.bar a{width:100%}.round{display:none}.h2{font-size:34px !important}.quote{font-size:24px !important}.devs{grid-template-columns:1fr !important}.devs a{height:360px !important}.cities>a{flex:0 0 80% !important}.cities .im{height:340px !important}.hd{flex-direction:column;align-items:flex-start !important;gap:14px}.card{padding:30px 24px !important}.teamgrid{grid-template-columns:1fr 1fr !important}.foot{grid-template-columns:1fr !important}.footbar{flex-direction:column;gap:14px}.sec{padding-top:80px !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade,.kb,.up,.prog,.rv,.rvl,.rvr,.rvs,.clip,.ease,.marq,.word>span,.wa .pulse{animation:none !important;transition:none !important}}
 
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #DCCFB7;background:#FFFFFF;color:#13201A;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap}.chip:hover{border-color:#024C35}.chip.on{background:#024C35;border-color:#024C35;color:#FFFFFF}
@@ -109,7 +109,7 @@ select.inp{background-image:linear-gradient(45deg,transparent 50%,#024C35 50%),l
 <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 700; color: #5B6660; width: 92px">Budget</span><div class="chips" style="display: flex; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 0"><sc-for list="{{budChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}">{{c.t}}</button></sc-for></div></div>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 34px; padding-top: 22px; border-top: 1px solid #E4DACB; gap: 16px; flex-wrap: wrap">
-<div aria-live="polite" style="font-size: 15px; color: #3E4A44">Showing <strong style="color: #024C35">{{shown}}</strong> of {{total}} opportunities</div>
+<div aria-live="polite" style="font-size: 15px; color: #3E4A44"><sc-if value="{{some}}" hint-placeholder-val="{{ true }}">Showing <strong style="color: #024C35">{{shown}}</strong> of {{total}} opportunities</sc-if><sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><strong style="color: #024C35">Speak to us about this search</strong>: we can still help</sc-if></div>
 <sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button class="chip" onClick="{{clear}}">Clear filters ×</button></sc-if>
 </div>
 
@@ -131,7 +131,20 @@ select.inp{background-image:linear-gradient(45deg,transparent 50%,#024C35 50%),l
 </a>
 </sc-for>
 </div>
-<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div class="up" style="text-align: center; background: #F3EADB; border-radius: 30px; padding: 60px 30px"><div class="pf" style="font-size: 30px">No current listing matches those filters</div><p style="font-size: 16px; color: #3E4A44; margin: 12px 0 24px">A large share of the stock we place never reaches this page. Tell us what you are looking for.</p><a class="btn" href="#consult">Register interest <span class="ar">→</span></a></div></sc-if>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div class="up nomatch" style="background: #02291D; color: #FFFFFF; border-radius: 34px; padding: 56px 60px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center">
+<div>
+<div style="font-size: 14px; color: #E9DCC4; font-weight: 600">Great news</div>
+<div class="pf" style="font-size: 42px; line-height: 1.12; margin-top: 10px">We have just the right thing for you</div>
+<p style="font-size: 17px; line-height: 1.7; color: #C9D8CF; margin: 16px 0 0; max-width: 560px">Much of the stock we place is offered privately and never reaches this page. Speak to one of our advisors and we will show you the options that match what you are looking for.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px"><sc-for list="{{wants}}" as="w" hint-placeholder-count="3"><span style="font-size: 13px; font-weight: 600; background: rgba(233,220,196,.16); border: 1px solid rgba(233,220,196,.35); color: #F3EADB; padding: 7px 14px; border-radius: 999px">{{w}}</span></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<a class="btns" href="#consult">Speak to an advisor <span class="ar">→</span></a>
+<a class="btn" href="https://wa.me/447758133757" style="background: #25D366; color: #06301D">WhatsApp us about this search</a>
+<a class="ghost" href="tel:+441133502822" style="padding: 15px 28px; font-size: 15px; justify-content: center">Call 0113 350 2822</a>
+<button class="chip" onClick="{{clear}}" style="align-self: center; margin-top: 4px; background: transparent; color: #C9D8CF; border-color: rgba(255,255,255,.25)">Or clear the filters</button>
+</div>
+</div></sc-if>
 </section>
 
 <section class="sec" style="margin-top: 120px; padding: 110px 0; background: #02291D; color: #FFFFFF">
@@ -278,7 +291,8 @@ class Component extends PageLogic {
       stratChips: chips(['All', 'Off Plan', 'Capital Growth', 'High Yield', 'Buy To Let'], S.strat, 'strat', 'chip'),
       budChips: chips(['All', 'Under £200,000', '£200,000 – £400,000', '£400,000+'], S.bud, 'bud', 'chip'),
       sortChips: Object.keys(sorts).map((t) => ({ t, cls: 'chipd' + (sorts[t] === sk ? ' on' : ''), pressed: sorts[t] === sk ? 'true' : 'false', pick: () => this.setState({ sort: sorts[t] }) })),
-      opps, shown: list.length, total: data.length, none: list.length === 0,
+      opps, shown: list.length, total: data.length, none: list.length === 0, some: list.length > 0,
+      wants: [S.loc, S.strat, S.bud].filter((x) => x !== 'All').concat(list.length === 0 && S.loc === 'All' && S.strat === 'All' && S.bud === 'All' ? ['Any location'] : []),
       filtered: S.loc !== 'All' || S.strat !== 'All' || S.bud !== 'All', clear: () => this.setState({ loc: 'All', strat: 'All', bud: 'All' }),
       cmp, pillars,
     };
