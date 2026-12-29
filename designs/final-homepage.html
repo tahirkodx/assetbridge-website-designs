@@ -105,11 +105,11 @@ button,input{font-family:inherit}
 </div>
 </div>
 
-<section class="sec" style="margin-top: 70px; padding: 100px 0; background: #F7F1E6" onMouseEnter="{{revPause}}" onMouseLeave="{{revResume}}">
+<section class="revs" style="padding: 56px 0 64px; background: #F7F1E6" onMouseEnter="{{revPause}}" onMouseLeave="{{revResume}}">
 <div class="wrap rv" style="max-width: 920px; text-align: center">
 <div style="font-size: 14px; color: #024C35; font-weight: 600">What our investors say</div>
-<div style="min-height: 230px">
-<sc-for list="{{reviews}}" as="r" hint-placeholder-count="1"><sc-if value="{{r.on}}" hint-placeholder-val="{{ true }}"><figure class="fade" style="margin: 22px 0 0">
+<div style="min-height: 170px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="1"><sc-if value="{{r.on}}" hint-placeholder-val="{{ true }}"><figure class="fade" style="margin: 16px 0 0">
 <blockquote class="pf quote" style="margin: 0; font-size: 42px; line-height: 1.25; color: #13201A">&ldquo;{{r.q}}&rdquo;</blockquote>
 <figcaption style="margin-top: 22px; font-size: 15px; color: #5B6660"><span style="font-weight: 600; color: #13201A">{{r.who}}</span> &middot; {{r.when}}</figcaption>
 </figure></sc-if></sc-for>
